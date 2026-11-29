@@ -13,19 +13,32 @@ import { SITE } from '../config/site';
       </span>
     </a>
     <div class="header-actions" aria-label="页面操作">
-      <a
-        class="icon-btn go-button"
-        href="https://go.openaa.com/"
-        aria-label="打开 OpenAA Go 导航"
-        title="OpenAA Go 导航"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="sites-wrap">
+        <button
+          class="icon-btn go-button"
+          type="button"
+          data-sites-btn
+          aria-label="OpenAA 家族站点"
+          title="OpenAA 家族站点"
+          aria-expanded="false"
+          aria-controls="sitesMenu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
           <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
         </svg>
-      </a>
+        </button>
+        <nav class="sites-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden>
+          <a href="https://openaa.com/" target="_blank" rel="noopener">OpenAA</a>
+          <a href="https://go.openaa.com/" target="_blank" rel="noopener">Go导航</a>
+          <a href="https://en.openaa.com/" target="_blank" rel="noopener">EN英语</a>
+          <a href="https://dmv.openaa.com/" target="_blank" rel="noopener">DMV题库</a>
+          <a href="https://tools.openaa.com/" target="_blank" rel="noopener">Tools工具</a>
+          <a class="sites-self" href="https://number.openaa.com/" aria-current="true">Number手机靓号</a>
+        </nav>
+      </div>
       <button class="icon-btn" type="button" data-share aria-label="分享当前页面" title="分享当前页面">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="18" cy="5" r="3"></circle>

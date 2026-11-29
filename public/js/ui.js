@@ -29,3 +29,22 @@ function showSiteToast(text) {
   setTimeout(function () { t.remove(); }, 2400);
 }
 window.showSiteToast = showSiteToast;
+
+/* OpenAA 家族站点下拉菜单 */
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.querySelector('[data-sites-btn]');
+  var menu = document.getElementById('sitesMenu');
+  if (!btn || !menu) return;
+  function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hidden && !menu.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+});
