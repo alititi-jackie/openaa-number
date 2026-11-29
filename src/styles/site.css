@@ -1,0 +1,22 @@
+/* 本站覆盖：内容宽与家族标准一致的 1040px；页头吸顶。 */
+:root {
+  --maxw: 1040px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 全站基础（指南页与首页各自的样式文件会再细化） */
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  text-decoration: none;
+}

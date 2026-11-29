@@ -1,0 +1,61 @@
+---
+interface NumItem {
+  number: string | number;
+  price?: number;
+  was?: number;
+  added?: string;
+  sold?: boolean;
+  hot?: boolean;
+}
+
+interface Props {
+  item: NumItem;
+  group: string;
+  freshNew?: boolean;
+}
+
+const { item, group, freshNew = false } = Astro.props;
+const raw = String(item.number);
+let digits = raw.replace(/\D/g, '');
+if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1);
+const formatted =
+  digits.length === 10
+    ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
+    : raw;
+const drop = !item.sold && item.was != null && Number(item.was) > Number(item.price);
+const priceText = item.sold
+  ? '已售出'
+  : item.price === 0 || item.price
+    ? '$' + item.price
+    : '请咨询';
+---
+
+<button
+  type="button"
+  class:list={['nm-number-card', { 'is-sold': !!item.sold, 'is-drop': drop }]}
+  aria-label={formatted}
+  data-number={digits}
+  data-group={group}
+  data-formatted={formatted}
+  data-price={item.price ?? ''}
+  data-was={item.was ?? ''}
+  data-sold={item.sold ? '1' : ''}
+  data-drop={drop ? '1' : ''}
+  data-freshnew={freshNew ? '1' : ''}
+  data-hot={item.hot ? '1' : ''}
+>
+  {
+    item.sold ? (
+      <span class="nm-badge sold">已售</span>
+    ) : drop ? (
+      <span class="nm-badge drop">降价 ${Number(item.was) - Number(item.price)}</span>
+    ) : freshNew ? (
+      <span class="nm-badge fresh">新号</span>
+    ) : item.hot ? (
+      <span class="nm-badge">热卖</span>
+    ) : null
+  }
+  <span class="nm-number">{formatted}</span>
+  {drop && <span class="nm-was">原价 ${item.was}</span>}
+  <span class="nm-price">{priceText}</span>
+</button>

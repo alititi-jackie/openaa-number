@@ -1,0 +1,76 @@
+/* 指南与说明页正文样式（沿用旧站数值；页头页脚由全站 chrome.css 负责） */
+* { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  background: linear-gradient(90deg, #d9dce3 0%, #eef0f4 28%, #eef0f4 72%, #d9dce3 100%);
+  color: #18202a;
+  line-height: 1.8;
+}
+a { color: #1769d2; text-decoration: none; }
+
+.guide-shell {
+  width: 100%;
+  max-width: 1040px;
+  min-height: 50vh;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 0 40px rgba(15, 23, 42, .12);
+}
+.guide-main { margin: 0; padding: 14px 16px 24px; background: #fff; }
+
+.crumbs { font-size: 13px; color: #64748b; margin-bottom: 12px; }
+.guide-main h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+.guide-main h2 { font-size: 21px; line-height: 1.45; margin: 30px 0 10px; }
+.guide-main h3 { font-size: 17px; margin: 22px 0 8px; }
+.guide-main p, .guide-main li { color: #374151; }
+.lead { font-size: 17px; color: #475569; }
+.note, .cta { border: 1px solid #e4eaf1; border-radius: 14px; padding: 16px; background: #fbfdff; margin: 18px 0; }
+.note { background: #eff6ff; border-color: #dbeafe; }
+.cta { background: #f8fbff; }
+.cta strong { display: block; font-size: 18px; margin-bottom: 6px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 10px; background: #2563eb; color: #fff; font-weight: 700; }
+.btn.secondary { background: #eef4ff; color: #1d4ed8; }
+.meta { font-size: 13px; color: #64748b; }
+.related { margin-top: 32px; padding-top: 18px; border-top: 1px solid #e5e7eb; }
+.related ul { padding-left: 20px; }
+.guide-main table { border-collapse: collapse; }
+.guide-main th, .guide-main td { padding: 4px 8px; text-align: left; vertical-align: top; }
+
+/* 指南页吸顶号码搜索条（提交到首页搜索） */
+.nm-guide-search {
+  position: sticky;
+  top: 61px;
+  z-index: 49;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid #e5e7eb;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.nm-guide-search form { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; }
+.nm-guide-search input {
+  flex: 1; min-width: 0; height: 42px; padding: 0 12px;
+  border: 1px solid #d1d5db; border-radius: 10px; background: #fff;
+  color: #111827; font: inherit; font-size: 15px; outline: none;
+}
+.nm-guide-search input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .1); }
+.nm-guide-search button {
+  height: 42px; min-width: 62px; padding: 0 15px;
+  border: 1px solid #2563eb; border-radius: 10px; background: #2563eb;
+  color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+
+@media (max-width: 1040px) { .guide-shell { box-shadow: none; } }
+@media (max-width: 600px) {
+  body { background: #f4f4f7; }
+  .nm-guide-search { padding: 8px 12px; }
+  .guide-main { padding: 12px; }
+}
+@media (max-width: 560px) {
+  .guide-main h1 { font-size: 24px; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; }
+  .btn { padding: 11px 8px; font-size: 14px; }
+}

@@ -1,0 +1,11 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import pagesData from '../../data/pages.json';
+import body from '../../content/pages/purchase-guide.html?raw';
+
+const meta = pagesData['purchase-guide'];
+---
+
+<GuideLayout title={meta.title} description={meta.description} path="/purchase-guide/">
+  <Fragment set:html={body} />
+</GuideLayout>

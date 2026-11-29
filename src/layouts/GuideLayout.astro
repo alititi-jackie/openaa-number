@@ -1,0 +1,27 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | null;
+}
+
+const { title, description, path, ogType = 'website', jsonLd = null } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} path={path} css={['/css/guides.css']} ogType={ogType} jsonLd={jsonLd}>
+  <div class="guide-shell">
+    <div class="nm-guide-search">
+      <form action="/" method="get" role="search">
+        <input type="search" name="q" aria-label="搜索号码" placeholder="搜索号码、区号或尾号" autocomplete="off" />
+        <button type="submit" aria-label="搜索">搜索</button>
+      </form>
+    </div>
+    <main class="guide-main">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

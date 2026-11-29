@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://number.openaa.com/sitemap.xml

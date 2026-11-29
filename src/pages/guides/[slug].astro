@@ -1,0 +1,32 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import guidesData from '../../data/guides.json';
+import { SITE } from '../../config/site';
+
+const bodies = import.meta.glob('../../content/guides/*.html', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+export function getStaticPaths() {
+  return guidesData.map((g) => ({ params: { slug: g.slug }, props: { guide: g } }));
+}
+
+const { guide } = Astro.props;
+const key = Object.keys(bodies).find((k) => k.endsWith(`/${guide.slug}.html`));
+const body = key ? bodies[key] : '';
+const path = `/guides/${guide.slug}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.h1,
+  mainEntityOfPage: SITE.domain + path,
+  author: { '@type': 'Organization', name: 'NumberMobi' },
+  publisher: { '@type': 'Organization', name: 'NumberMobi' },
+};
+---
+
+<GuideLayout title={guide.title} description={guide.description} path={path} ogType="article" jsonLd={jsonLd}>
+  <Fragment set:html={body} />
+</GuideLayout>

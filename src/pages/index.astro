@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NumberCard from '../components/NumberCard.astro';
+import data from '../data/numbers.json';
+
+interface NumItem {
+  number: string | number;
+  price?: number;
+  was?: number;
+  added?: string;
+  sold?: boolean;
+  hot?: boolean;
+}
+interface Rec {
+  item: NumItem;
+  group: string;
+  gi: number;
+  idx: number;
+}
+
+const GROUP_KEYS = ['triple', 'quad', 'other'] as const;
+const isDrop = (it: NumItem) =>
+  !!it && !it.sold && it.was != null && Number(it.was) > Number(it.price);
+
+// 新号 · 降价好号（与旧站前端逻辑一致：降价按降幅排序，新号按上架日期取最新 12 个）
+const drops: Rec[] = [];
+const news: Rec[] = [];
+GROUP_KEYS.forEach((g, gi) => {
+  ((data as Record<string, NumItem[]>)[g] || []).forEach((item, idx) => {
+    if (isDrop(item)) drops.push({ item, group: g, gi, idx });
+    else if (!item.sold && item.added) news.push({ item, group: g, gi, idx });
+  });
+});
+drops.sort(
+  (a, b) =>
+    Number(b.item.was) - Number(b.item.price) - (Number(a.item.was) - Number(a.item.price)) ||
+    a.gi - b.gi ||
+    a.idx - b.idx,
+);
+news.sort(
+  (a, b) => String(b.item.added).localeCompare(String(a.item.added)) || a.gi - b.gi || a.idx - b.idx,
+);
+const freshNews = news.slice(0, 12);
+const freshNewSet = new Set(freshNews.map((r) => String(r.item.number)));
+const freshList: Rec[] = [...drops, ...freshNews];
+const freshSet = new Set(freshList.map((r) => String(r.item.number)));
+
+const display = Object.fromEntries(
+  GROUP_KEYS.map((g) => [
+    g,
+    ((data as Record<string, NumItem[]>)[g] || []).filter(
+      (it) => !freshSet.has(String(it.number)),
+    ),
+  ]),
+) as Record<(typeof GROUP_KEYS)[number], NumItem[]>;
+
+const title = '美国手机靓号出售 | 纽约三连号/四连号/精品号码 | NumberMobi';
+const description =
+  'NumberMobi 提供美国手机靓号出售，包含纽约 917、347、646、929 三连号、四连号和精品好记号码。支持电话、微信、邮箱联系确认。';
+---
+
+<BaseLayout title={title} description={description} path="/" css={['/css/home.css']}>
+  <div class="app-shell">
+    <main>
+      <section class="content-wrap numbermobi-page">
+        <article class="template-card nm-hero" id="top">
+          <h1>美国手机靓号网 · 出售：三连号、四连号、精品好记号码</h1>
+          <p>现只展示少量纽约 917、347、646、929 等常用区号，和其它好记号码。如你想了解更多靓号或者其它地区靓号，欢迎联系咨询。</p>
+          <a class="nm-hero-contact-cta" href="#contact">联系咨询 <span aria-hidden="true">↓</span></a>
+        </article>
+
+        <nav class="nm-category-wrap" aria-label="号码分类导航">
+          <div class="nm-category-shell">
+            <button class="nm-arrow" type="button" aria-label="向左滑动分类" onclick="scrollNmCats(-1)">‹</button>
+            <div class="nm-category-scroller" id="nmCategoryScroller">
+              <a class="nm-cat-chip active" href="#top">全部号码</a>
+              <a class="nm-cat-chip" href="#triple">纽约三连号</a>
+              <a class="nm-cat-chip" href="#quad">四连号</a>
+              <a class="nm-cat-chip" href="#other">精品好记号</a>
+              <a class="nm-cat-chip" href="#contact">联系方式</a>
+              <a class="nm-cat-chip" href="/purchase-notice/">购买须知</a>
+              <a class="nm-cat-chip" href="/guides/">选号指南</a>
+            </div>
+            <button class="nm-arrow" type="button" aria-label="向右滑动分类" onclick="scrollNmCats(1)">›</button>
+          </div>
+        </nav>
+
+        <div class="nm-search-sticky" id="number-search">
+          <form class="nm-search-form" id="nmSearchForm" role="search">
+            <input id="nmSearchInput" type="search" aria-label="搜索号码" placeholder="搜索号码、区号或尾号" autocomplete="off" />
+            <button type="submit" aria-label="搜索号码">搜索</button>
+          </form>
+        </div>
+
+        <section class="nm-section nm-search-results" id="nmSearchResults" hidden aria-live="polite">
+          <div class="nm-search-count" id="nmSearchCount"></div>
+          <div class="nm-number-grid" id="searchGrid"></div>
+        </section>
+
+        <section class="nm-section nm-fresh" id="fresh" hidden={freshList.length === 0}>
+          <div class="nm-section-head">
+            <div>
+              <h2>✨ 新号 · 降价好号</h2>
+              <p>最新上架和刚降价的号码，数量有限，先到先得。</p>
+            </div>
+            <span class="nm-count" id="freshCount">{freshList.length} 个</span>
+          </div>
+          <div class="nm-number-grid" id="freshGrid">
+            {freshList.map((r) => <NumberCard item={r.item} group={r.group} freshNew={freshNewSet.has(String(r.item.number))} />)}
+          </div>
+        </section>
+
+        <section class="nm-section" id="triple">
+          <div class="nm-section-head">
+            <div>
+              <h2>🔥 纽约三连号</h2>
+              <p>尾号三位重复，适合个人长期号码、生意联系方式和容易记忆的公开电话。</p>
+            </div>
+            <span class="nm-count" id="tripleCount">{display.triple.length} 个</span>
+          </div>
+          <div class="nm-pagination" id="triplePaginationTop" hidden></div>
+          <div class="nm-number-grid" id="tripleGrid">
+            {display.triple.map((it) => <NumberCard item={it} group="triple" />)}
+          </div>
+          <div class="nm-pagination bottom" id="triplePaginationBottom" hidden></div>
+        </section>
+
+        <section class="nm-section" id="quad">
+          <div class="nm-section-head">
+            <div>
+              <h2>💎 四连号</h2>
+              <p>尾号四位重复，更醒目、更好记，库存较少，建议先联系确认。</p>
+            </div>
+            <span class="nm-count" id="quadCount">{display.quad.length} 个</span>
+          </div>
+          <div class="nm-pagination" id="quadPaginationTop" hidden></div>
+          <div class="nm-number-grid" id="quadGrid">
+            {display.quad.map((it) => <NumberCard item={it} group="quad" />)}
+          </div>
+          <div class="nm-pagination bottom" id="quadPaginationBottom" hidden></div>
+        </section>
+
+        <section class="nm-section" id="other">
+          <div class="nm-section-head">
+            <div>
+              <h2>✨ 精品好记号</h2>
+              <p>精选全美各州8888 手机靓号，价格便宜，号码好记。</p>
+            </div>
+            <span class="nm-count" id="otherCount">{display.other.length} 个</span>
+          </div>
+          <div class="nm-pagination" id="otherPaginationTop" hidden></div>
+          <div class="nm-number-grid" id="otherGrid">
+            {display.other.map((it) => <NumberCard item={it} group="other" />)}
+          </div>
+          <div class="nm-pagination bottom" id="otherPaginationBottom" hidden></div>
+        </section>
+
+        <article class="template-card" id="buy-note">
+          <h2>美国各州更多号码，欢迎咨询</h2>
+          <p><strong>网站仅展示部分号码，并非全部库存。</strong>目前美国多个州还有更多号码资源，但部分号码尚未整理上架，网页显示的号码、库存状态及价格可能未及时更新，实际可售情况请以联系确认为准。</p>
+          <p>如需指定州、区号、生日号、连号、特殊数字组合或容易记忆的尾号，欢迎直接添加微信或致电查询。网页上没有找到心仪号码，也欢迎咨询，我们会根据您的需求协助查询更多库存及相近选择。</p>
+          <div class="notice-box"><strong>想了解更多号码？</strong><p>网页仅展示部分号码；如需其他地区、区号或特定尾号，欢迎通过电话或微信联系确认。</p><p style="margin-top:8px">付款前请确认号码、最终价格及转网要求。</p></div>
+          <p style="margin-top:12px"><a href="/purchase-guide/" style="color:#2563eb;font-weight:800">查看完整购买说明及购买须知 →</a></p>
+        </article>
+
+        <article class="template-card" id="contact">
+          <h2>联系方式</h2>
+          <p>看中号码后，可以直接电话、或微信联系确认。(添加微信时请注明“靓号咨询”)</p>
+          <div class="nm-fixed-contact">
+            <button type="button" onclick="copyNmWechat(this)">💬 复制微信：hola24</button>
+            <a href="tel:+15709877777">📞 电话：+1 (570) 987-7777</a>
+          </div>
+        </article>
+
+        <article class="template-card nm-guide-home" id="guides">
+          <h2>选号指南</h2>
+          <p>第一次买美国手机靓号？这里整理了价格、纽约区号、三连号/四连号、转入套餐和购买注意事项。</p>
+          <div class="mini-grid">
+            <a class="mini-card" href="/guides/212-phone-number/"><strong>212区号号码怎么买？</strong><span>曼哈顿专属区号，只能预订或二级市场</span></a>
+            <a class="mini-card" href="/guides/new-york-phone-number/"><strong>纽约区号怎么选？</strong><span>917、718、347、646、929 指南</span></a>
+            <a class="mini-card" href="/guides/us-phone-number-price/"><strong>美国靓号多少钱？</strong><span>号码费用与手机套餐费用区别</span></a>
+            <a class="mini-card" href="/guides/transfer-phone-number/"><strong>靓号怎么转到自己的套餐？</strong><span>转号前要确认的状态、资料与兼容性</span></a>
+            <a class="mini-card" href="/guides/buy-us-phone-number/"><strong>美国靓号怎么买？</strong><span>选号、付款、交付与转入流程</span></a>
+            <a class="mini-card" href="/guides/triple-quad-number/"><strong>三连号、四连号</strong><span>重复尾号与好记号码怎么选</span></a>
+            <a class="mini-card" href="/guides/california-phone-number/"><strong>加州靓号怎么选？</strong><span>洛杉矶、旧金山热门区号指南</span></a>
+            <a class="mini-card" href="/guides/texas-phone-number/"><strong>得克萨斯靓号怎么选？</strong><span>休斯敦、达拉斯热门区号指南</span></a>
+            <a class="mini-card" href="/guides/florida-phone-number/"><strong>佛罗里达靓号怎么选？</strong><span>迈阿密、奥兰多热门区号指南</span></a>
+            <a class="mini-card" href="/guides/washington-phone-number/"><strong>华盛顿州靓号怎么选？</strong><span>西雅图、斯波坎热门区号指南</span></a>
+            <a class="mini-card" href="/guides/new-jersey-phone-number/"><strong>新泽西靓号怎么选？</strong><span>纽瓦克、泽西城热门区号指南</span></a>
+            <a class="mini-card" href="/guides/massachusetts-phone-number/"><strong>麻萨诸塞州靓号怎么选？</strong><span>波士顿热门区号指南</span></a>
+            <a class="mini-card" href="/guides/illinois-phone-number/"><strong>伊利诺伊靓号怎么选？</strong><span>芝加哥热门区号指南</span></a>
+            <a class="mini-card" href="/guides/hawaii-phone-number/"><strong>夏威夷靓号怎么选？</strong><span>檀香山 808 区号指南</span></a>
+            <a class="mini-card" href="/guides/georgia-phone-number/"><strong>佐治亚靓号怎么选？</strong><span>亚特兰大、萨凡纳热门区号指南</span></a>
+          </div>
+          <p style="margin-top:12px"><a href="/guides/" style="color:#2563eb;font-weight:800">查看全部选号指南 →</a></p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <button type="button" class="nm-back-to-top" id="nmBackToTop" aria-label="回到顶部" title="回到顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"></path></svg>
+  </button>
+  <script src="/js/home.js" defer></script>
+</BaseLayout>
