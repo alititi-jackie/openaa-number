@@ -1,4 +1,4 @@
-/* NumberMobi service worker: pages always network-first (prices stay fresh);
+/* OpenAA Number service worker: pages always network-first (prices stay fresh);
    only app icons and the manifest are cached. */
 var CACHE = "nm-pwa-v2";
 

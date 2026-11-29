@@ -1,4 +1,4 @@
-/* NumberMobi: service worker registration + "添加到桌面" button logic.
+/* OpenAA Number: service worker registration + "添加到桌面" button logic.
    The installed icon always opens the homepage: the manifest start_url is "/",
    no matter which page the visitor installs from. */
 (function () {
@@ -46,8 +46,8 @@
     card.style.cssText =
       "position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#fff;color:#1f2937;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:16px 18px;font-size:14px;line-height:1.7;max-width:430px;margin:0 auto;";
     var text = isIOS
-      ? "点浏览器底部的「分享」按钮，再选「添加到主屏幕」，桌面图标会打开 NumberMobi 首页。"
-      : "在浏览器菜单里选「添加到主屏幕 / 安装应用」，桌面图标会打开 NumberMobi 首页。";
+      ? "点浏览器底部的「分享」按钮，再选「添加到主屏幕」，桌面图标会打开 OpenAA Number 首页。"
+      : "在浏览器菜单里选「添加到主屏幕 / 安装应用」，桌面图标会打开 OpenAA Number 首页。";
     card.innerHTML =
       "<strong style='display:block;font-size:15px;margin-bottom:4px;'>添加到桌面</strong>" +
       text +
