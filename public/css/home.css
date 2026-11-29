@@ -590,9 +590,9 @@ body.nm-contact-open .toast{z-index:10001}
 
 
 
-          .numbermobi-page { padding-left: 12px; padding-right: 12px; padding-bottom: 28px; }
+          .number-page { padding-left: 12px; padding-right: 12px; padding-bottom: 28px; }
 
-          .numbermobi-page .template-card { margin-bottom: 12px; }
+          .number-page .template-card { margin-bottom: 12px; }
 
           .nm-hero { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #f8fafc 100%); border: 1px solid #dbeafe; }
 
