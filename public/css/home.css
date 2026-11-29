@@ -510,10 +510,10 @@
 
 :root{--app-shell-width:1040px}
 
-html,body{background:#fff!important}
-body{max-width:1040px;margin:0 auto;padding-bottom:0!important;box-shadow:0 0 40px rgba(15,23,42,.12)}
+html,
 
-.app-shell{max-width:1040px;background:#fff;box-shadow:none}
+
+.app-shell{max-width:1040px;margin:0 auto;background:#fff;box-shadow:none}
 
 .brand{position:static;display:flex;align-items:center;gap:9px;color:#0f172a;font-size:21px;font-weight:800;letter-spacing:-.55px;white-space:nowrap}
 
@@ -528,7 +528,7 @@ body{max-width:1040px;margin:0 auto;padding-bottom:0!important;box-shadow:0 0 40
 .site-footer nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0}
 
 .site-footer a{color:#475569}
-@media(max-width:600px){body{box-shadow:none}}
+@media(max-width:600px){}
 
 
 
