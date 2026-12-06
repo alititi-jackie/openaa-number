@@ -1,21 +1,22 @@
 ---
 import { SITE } from '../config/site';
+import sites from '../config/openaa-sites.json';
 ---
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/" aria-label={SITE.name}>
-      <img src="/logo.png" alt="OpenAA" width="34" height="34" />
-      <span class="brand-word">
+<header class="oa-header">
+  <div class="oa-header-inner">
+    <a class="oa-brand" href="/" aria-label={SITE.name}>
+      <img src="/logo.webp" alt="OpenAA" width="34" height="34" />
+      <span class="oa-brand-word">
         <b><em>Open</em>AA</b>
-        <i class="brand-dot" aria-hidden="true"></i>
+        <i class="oa-dot" aria-hidden="true"></i>
         <small>{SITE.shortName}</small>
       </span>
     </a>
-    <div class="header-actions" aria-label="页面操作">
-      <div class="sites-wrap">
+    <div class="oa-actions" aria-label="页面操作">
+      <div class="oa-sites">
         <button
-          class="icon-btn go-button"
+          class="oa-icon"
           type="button"
           data-sites-btn
           aria-label="OpenAA 家族站点"
@@ -30,16 +31,11 @@ import { SITE } from '../config/site';
           <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
         </svg>
         </button>
-        <nav class="sites-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden>
-          <a href="https://openaa.com/" target="_blank" rel="noopener">OpenAA</a>
-          <a href="https://go.openaa.com/" target="_blank" rel="noopener">Go导航</a>
-          <a href="https://en.openaa.com/" target="_blank" rel="noopener">EN英语</a>
-          <a href="https://dmv.openaa.com/" target="_blank" rel="noopener">DMV题库</a>
-          <a href="https://tools.openaa.com/" target="_blank" rel="noopener">Tools工具</a>
-          <a class="sites-self" href="https://number.openaa.com/" aria-current="true">Number手机靓号</a>
+        <nav class="oa-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden>
+          {sites.map(site => <a href={site.url} aria-current={site.id === 'number' ? 'true' : undefined} target={site.id === 'number' ? undefined : '_blank'} rel={site.id === 'number' ? undefined : 'noopener noreferrer'}>{site.label}</a>)}
         </nav>
       </div>
-      <button class="icon-btn" type="button" data-share aria-label="分享当前页面" title="分享当前页面">
+      <button class="oa-icon" type="button" data-share aria-label="分享当前页面" title="分享当前页面">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="18" cy="5" r="3"></circle>
           <circle cx="6" cy="12" r="3"></circle>
