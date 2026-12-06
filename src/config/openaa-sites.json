@@ -1,0 +1,32 @@
+[
+  {
+    "id": "main",
+    "label": "OpenAA",
+    "url": "https://openaa.com/"
+  },
+  {
+    "id": "go",
+    "label": "Go导航",
+    "url": "https://go.openaa.com/"
+  },
+  {
+    "id": "en",
+    "label": "EN英语",
+    "url": "https://en.openaa.com/"
+  },
+  {
+    "id": "dmv",
+    "label": "DMV题库",
+    "url": "https://dmv.openaa.com/"
+  },
+  {
+    "id": "tools",
+    "label": "Tools工具",
+    "url": "https://tools.openaa.com/"
+  },
+  {
+    "id": "number",
+    "label": "Number手机靓号",
+    "url": "https://number.openaa.com/"
+  }
+]
