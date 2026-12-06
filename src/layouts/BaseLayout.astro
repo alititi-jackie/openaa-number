@@ -19,7 +19,7 @@ const canonical = SITE.domain + path;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="oa-layout">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -37,9 +37,13 @@ const canonical = SITE.domain + path;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://img.openaa.com/logo.png" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#2563eb" />
+    <link rel="stylesheet" href="/openaa-ui/tokens.css" />
+    <link rel="stylesheet" href="/openaa-ui/layout.css" />
+    <link rel="stylesheet" href="/openaa-ui/header.css" />
+    <link rel="stylesheet" href="/openaa-ui/footer.css" />
     {css.map((href) => <link rel="stylesheet" href={href} />)}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script src="/js/ui.js" defer></script>
