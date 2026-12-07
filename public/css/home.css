@@ -698,7 +698,10 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-number-card:hover { box-shadow:0 6px 18px rgba(37,99,235,.10); }
 
-          .nm-number-card:not(.nm-nav-card) { container-type:inline-size; display:grid; grid-template-rows:16px 39px 29px; align-content:start; justify-items:center; row-gap:0; font-family:inherit; }
+          .nm-number-card:not(.nm-nav-card) { container-type:inline-size; display:grid; grid-template-rows:16px 39px 29px; align-content:start; justify-items:center; row-gap:0; font-family:inherit;  background:linear-gradient(180deg,#fff 0%,#f1f5f9 100%); border-color:#d5dde7; box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(51,65,85,.12),0 1px 1px rgba(51,65,85,.08); }
+          @media (hover:hover) and (pointer:fine){ .nm-number-card:not(.nm-nav-card):hover { transform:translateY(-1px); box-shadow:inset 0 1px 0 #fff,0 4px 8px rgba(51,65,85,.16); } }
+          .nm-number-card:not(.nm-nav-card):active { transform:translateY(1px); background:linear-gradient(180deg,#f1f5f9,#eaf0f7); box-shadow:inset 0 1px 3px rgba(51,65,85,.12); }
+          @media (prefers-reduced-motion:reduce){ .nm-number-card:not(.nm-nav-card) { transition:none; } .nm-number-card:not(.nm-nav-card):hover,.nm-number-card:not(.nm-nav-card):active { transform:none; } }
           .nm-number { grid-row:2; display:block; width:100%; min-width:0; white-space:nowrap; font-size:clamp(10px, 12cqi, 19px); line-height:39px; font-weight:900; color:#2563eb; letter-spacing:-.35px; font-variant-numeric:tabular-nums; }
 
           .nm-price-row { grid-row:3; display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; min-width:0; line-height:29px; }
