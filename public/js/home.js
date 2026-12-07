@@ -3,6 +3,29 @@
 (function () {
   'use strict';
 
+  /* Keep the local sticky controls flush with the shared header. */
+  var nmHeader = document.querySelector('.oa-header');
+  var nmControls = document.querySelector('.nm-sticky-controls');
+  var nmCategory = document.querySelector('.nm-category-wrap');
+  function nmMeasureSticky() {
+    var header = nmHeader ? nmHeader.getBoundingClientRect().height : 0;
+    var controls = nmControls ? nmControls.getBoundingClientRect().height : 0;
+    var category = nmCategory ? nmCategory.getBoundingClientRect().height : 0;
+    var style = document.documentElement.style;
+    style.setProperty('--nm-header-height', header + 'px');
+    style.setProperty('--nm-category-height', category + 'px');
+    style.setProperty('--nm-stack-height', (header + controls) + 'px');
+    return header + controls;
+  }
+  nmMeasureSticky();
+  if (typeof ResizeObserver !== 'undefined') {
+    var nmStickyObserver = new ResizeObserver(nmMeasureSticky);
+    [nmHeader, nmControls, nmCategory].forEach(function (el) {
+      if (el) nmStickyObserver.observe(el);
+    });
+  }
+  window.addEventListener('resize', nmMeasureSticky, { passive: true });
+
   /* ---------- Toast ---------- */
   function showToast(text) {
     var old = document.querySelector('.toast');
@@ -251,7 +274,7 @@
   function nmScrollToGroup(key) {
     var sec = document.getElementById(key);
     if (!sec) return;
-    var top = sec.getBoundingClientRect().top + window.pageYOffset - 180;
+    var top = sec.getBoundingClientRect().top + window.pageYOffset - nmMeasureSticky() - 8;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 
