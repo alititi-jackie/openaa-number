@@ -37,10 +37,10 @@
       var width = el.clientWidth;
       if (!width) return;
       var style = getComputedStyle(el);
-      var size = 22;
+      var size = 19;
       nmFitContext.font = style.fontWeight + ' ' + size + 'px ' + style.fontFamily;
       var measured = nmFitContext.measureText(el.textContent).width;
-      size = Math.min(22, Math.floor(22 * (width - 2) / Math.max(1, measured) * 10) / 10);
+      size = Math.min(19, Math.floor(19 * (width - 2) / Math.max(1, measured) * 10) / 10);
       el.style.fontSize = Math.max(8, size) + 'px';
       while (el.scrollWidth > width && size > 8) {
         size -= 0.25;

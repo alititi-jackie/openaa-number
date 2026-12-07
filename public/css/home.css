@@ -692,16 +692,16 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-nav-sub{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.85)}
 
-          .nm-number-card { position:relative; min-width:0; min-height:66px; border:1px solid #e5e7eb; border-radius:10px; background:#f8fafc; padding:0 2px 4px; text-align:center; cursor:pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+          .nm-number-card { position:relative; min-width:0; min-height:80px; border:1px solid #e5e7eb; border-radius:10px; background:#f8fafc; padding:0 2px 4px; text-align:center; cursor:pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
 
           .nm-number-card:active { transform:scale(.97); background:#eff6ff; }
 
           .nm-number-card:hover { box-shadow:0 6px 18px rgba(37,99,235,.10); }
 
-          .nm-number-card:not(.nm-nav-card) { container-type:inline-size; display:grid; grid-template-rows:16px 26px 18px; align-content:start; justify-items:center; row-gap:0; font-family:inherit; }
-          .nm-number { grid-row:2; display:block; width:100%; min-width:0; white-space:nowrap; font-size:clamp(10px, 12cqi, 22px); line-height:26px; font-weight:900; color:#2563eb; letter-spacing:-.35px; font-variant-numeric:tabular-nums; }
+          .nm-number-card:not(.nm-nav-card) { container-type:inline-size; display:grid; grid-template-rows:16px 34px 24px; align-content:start; justify-items:center; row-gap:0; font-family:inherit; }
+          .nm-number { grid-row:2; display:block; width:100%; min-width:0; white-space:nowrap; font-size:clamp(10px, 12cqi, 19px); line-height:34px; font-weight:900; color:#2563eb; letter-spacing:-.35px; font-variant-numeric:tabular-nums; }
 
-          .nm-price-row { grid-row:3; display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; min-width:0; line-height:18px; }
+          .nm-price-row { grid-row:3; display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; min-width:0; line-height:24px; }
           .nm-price { display:block; margin:0; font-size:15px; font-weight:800; color:#0f766e; }
 
           .nm-badge { grid-row:1; justify-self:end; align-self:start; margin:-1px -3px 0 0; white-space:nowrap; line-height:14px; padding:1px 6px; border-radius:0 10px 0 6px; background:#ef4444; color:#fff; font-size:10px; font-weight:900; }
