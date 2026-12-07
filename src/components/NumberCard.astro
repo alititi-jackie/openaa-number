@@ -56,6 +56,8 @@ const priceText = item.sold
     ) : null
   }
   <span class="nm-number">{formatted}</span>
-  {drop && <span class="nm-was">原价 ${item.was}</span>}
-  <span class="nm-price">{priceText}</span>
+  <span class="nm-price-row">
+    {drop && <span class="nm-was" aria-label={`原价 ${item.was}`}>${item.was}</span>}
+    <span class="nm-price">{priceText}</span>
+  </span>
 </button>

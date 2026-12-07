@@ -653,7 +653,7 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-search-count{font-size:13px;color:#64748b;margin-bottom:10px}
 
-          .nm-section { scroll-margin-top:calc(var(--nm-stack-height,170px) + 8px); background:#fff; border:1px solid #eceef3; border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
+          .nm-section { scroll-margin-top:calc(var(--nm-stack-height,170px) + 8px); background:#fff; border:1px solid #eceef3; border-radius:16px; padding:8px; margin-bottom:12px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
 
           .nm-section-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
 
@@ -663,7 +663,7 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-count { flex:0 0 auto; padding:5px 9px; border-radius:999px; background:#eff6ff; color:#2563eb; font-size:12px; font-weight:900; }
 
-          .nm-number-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+          .nm-number-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; }
 
 
           .nm-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:0 1px;color:#64748b;font-size:12px}
@@ -692,18 +692,19 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-nav-sub{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.85)}
 
-          .nm-number-card { position:relative; min-width:0; min-height:104px; border:1px solid #e5e7eb; border-radius:14px; background:#f8fafc; padding:7px 4px 9px; text-align:center; cursor:pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+          .nm-number-card { position:relative; min-width:0; min-height:66px; border:1px solid #e5e7eb; border-radius:10px; background:#f8fafc; padding:0 2px 4px; text-align:center; cursor:pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
 
           .nm-number-card:active { transform:scale(.97); background:#eff6ff; }
 
           .nm-number-card:hover { box-shadow:0 6px 18px rgba(37,99,235,.10); }
 
-          .nm-number-card:not(.nm-nav-card) { container-type:inline-size; display:grid; grid-template-rows:20px auto 14px auto; align-content:center; justify-items:center; row-gap:3px; }
-          .nm-number { grid-row:2; display:block; max-width:100%; white-space:nowrap; font-size:clamp(10px, 9.6cqi, 17px); line-height:1.25; font-weight:900; color:#2563eb; letter-spacing:0; }
+          .nm-number-card:not(.nm-nav-card) { container-type:inline-size; display:grid; grid-template-rows:16px 26px 18px; align-content:start; justify-items:center; row-gap:0; font-family:inherit; }
+          .nm-number { grid-row:2; display:block; width:100%; min-width:0; white-space:nowrap; font-size:clamp(10px, 12cqi, 22px); line-height:26px; font-weight:900; color:#2563eb; letter-spacing:-.35px; font-variant-numeric:tabular-nums; }
 
-          .nm-price { grid-row:4; display:block; margin-top:0; font-size:13px; font-weight:800; color:#0f766e; }
+          .nm-price-row { grid-row:3; display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; min-width:0; line-height:18px; }
+          .nm-price { display:block; margin:0; font-size:15px; font-weight:800; color:#0f766e; }
 
-          .nm-badge { grid-row:1; justify-self:end; align-self:start; white-space:nowrap; line-height:14px; padding:2px 6px; border-radius:999px; background:#ef4444; color:#fff; font-size:11px; font-weight:900; }
+          .nm-badge { grid-row:1; justify-self:end; align-self:start; margin:-1px -3px 0 0; white-space:nowrap; line-height:14px; padding:1px 6px; border-radius:0 10px 0 6px; background:#ef4444; color:#fff; font-size:10px; font-weight:900; }
 
           .nm-badge.sold { background:#64748b; }
 
@@ -711,7 +712,7 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-badge.fresh { background:#059669; }
 
-          .nm-was { grid-row:3; display:block; margin-top:0; font-size:11px; font-weight:700; color:#94a3b8; text-decoration:line-through; }
+          .nm-was { display:block; margin:0; font-size:11px; font-weight:700; color:#94a3b8; text-decoration:line-through; }
 
           .nm-number-card.is-drop .nm-price { color:#dc2626; }
 

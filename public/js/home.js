@@ -26,6 +26,41 @@
   }
   window.addEventListener('resize', nmMeasureSticky, { passive: true });
 
+  /* Fit the complete phone number to its actual available width. */
+  var nmFitFrame = 0;
+  var nmFitCanvas = document.createElement('canvas');
+  var nmFitContext = nmFitCanvas.getContext('2d');
+  function nmFitNumbers() {
+    nmFitFrame = 0;
+    if (!nmFitContext) return;
+    document.querySelectorAll('.nm-number').forEach(function (el) {
+      var width = el.clientWidth;
+      if (!width) return;
+      var style = getComputedStyle(el);
+      var size = 22;
+      nmFitContext.font = style.fontWeight + ' ' + size + 'px ' + style.fontFamily;
+      var measured = nmFitContext.measureText(el.textContent).width;
+      size = Math.min(22, Math.floor(22 * (width - 2) / Math.max(1, measured) * 10) / 10);
+      el.style.fontSize = Math.max(8, size) + 'px';
+      while (el.scrollWidth > width && size > 8) {
+        size -= 0.25;
+        el.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function nmScheduleFit() {
+    if (!nmFitFrame) nmFitFrame = requestAnimationFrame(nmFitNumbers);
+  }
+  window.addEventListener('resize', nmScheduleFit, { passive: true });
+  if (typeof MutationObserver !== 'undefined') {
+    var nmFitObserver = new MutationObserver(nmScheduleFit);
+    document.querySelectorAll('.nm-number-grid').forEach(function (grid) {
+      nmFitObserver.observe(grid, { childList: true });
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(nmScheduleFit);
+  nmScheduleFit();
+
   /* ---------- Toast ---------- */
   function showToast(text) {
     var old = document.querySelector('.toast');
