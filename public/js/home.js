@@ -502,17 +502,6 @@
     nmSearchInput.addEventListener('search', function () { runNmSearch(); });
   }
 
-  /* ---------- 回到顶部 ---------- */
-  var backTop = document.getElementById('nmBackToTop');
-  if (backTop) {
-    window.addEventListener('scroll', function () {
-      backTop.classList.toggle('is-visible', window.pageYOffset > 600);
-    }, { passive: true });
-    backTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
   /* ---------- 初始化 ---------- */
   ['triple', 'quad', 'other'].forEach(renderNmGroup);
   var initialQuery = new URLSearchParams(location.search).get('q') || '';
