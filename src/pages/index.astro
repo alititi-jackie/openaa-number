@@ -2,6 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NumberCard from '../components/NumberCard.astro';
 import data from '../data/numbers.json';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+// 首页样式/脚本按文件内容生成版本号，避免新 CSS 配旧 JS 的缓存混搭。
+const assetVersion = (rel: string) =>
+  createHash('sha256')
+    .update(readFileSync(join(process.cwd(), rel)))
+    .digest('hex')
+    .slice(0, 8);
+const homeCss = `/css/home.css?v=${assetVersion('public/css/home.css')}`;
+const homeJs = `/js/home.js?v=${assetVersion('public/js/home.js')}`;
 
 interface NumItem {
   number: string | number;
@@ -59,7 +71,7 @@ const description =
   'OpenAA Number 提供美国手机靓号出售，包含纽约 917、347、646、929 三连号、四连号和精品好记号码。支持电话、微信、邮箱联系确认。';
 ---
 
-<BaseLayout title={title} description={description} path="/" css={['/css/home.css']}>
+<BaseLayout title={title} description={description} path="/" css={[homeCss]}>
   <div class="app-shell">
     <main>
       <section class="content-wrap number-page">
@@ -201,5 +213,5 @@ const description =
     </main>
   </div>
 
-  <script src="/js/home.js" defer></script>
+  <script src={homeJs} defer></script>
 </BaseLayout>
