@@ -1,0 +1,5 @@
+.oa-progress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(26,115,232,.15);opacity:0;z-index:9999;pointer-events:none}
+.oa-progress-bar{height:100%;width:0;background:#1a73e8}
+.oa-progress.on{opacity:1}
+.oa-progress.on .oa-progress-bar{width:70%;transition:width 5s cubic-bezier(.1,.6,.2,1)}
+@media (prefers-reduced-motion: reduce){.oa-progress{display:none}}

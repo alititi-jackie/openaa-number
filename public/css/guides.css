@@ -53,10 +53,10 @@ a { color: #1769d2; text-decoration: none; }
   border: 1px solid #d1d5db; border-radius: 10px; background: #fff;
   color: #111827; font: inherit; font-size: 15px; outline: none;
 }
-.nm-guide-search input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .1); }
+.nm-guide-search input:focus { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(37, 99, 235, .1); }
 .nm-guide-search button {
   height: 42px; min-width: 62px; padding: 0 15px;
-  border: 1px solid #2563eb; border-radius: 10px; background: #2563eb;
+  border: 1px solid #1a73e8; border-radius: 10px; background: #1a73e8;
   color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
 }
 

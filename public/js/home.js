@@ -317,8 +317,8 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'nm-number-card nm-nav-card';
-    btn.style.background = 'linear-gradient(135deg, #2563eb, #1d4ed8)';
-    btn.style.borderColor = '#1d4ed8';
+    btn.style.background = 'linear-gradient(135deg, #1a73e8, #1765cc)';
+    btn.style.borderColor = '#1765cc';
     btn.style.color = '#fff';
     btn.setAttribute('aria-label', label);
     var main = document.createElement('span');
