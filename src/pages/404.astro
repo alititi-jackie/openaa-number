@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="页面不存在 | OpenAA Number" description="这个页面不存在或已移动。" path="/404/">
-  <main style="max-width:1040px;margin:0 auto;padding:64px 16px;text-align:center">
-    <h1 style="font-size:28px;margin:0 0 12px">页面不存在</h1>
-    <p style="color:#64748b;margin:0 0 24px">这个页面可能已移动。去首页看看在售号码，或打开选号指南。</p>
-    <p>
-      <a href="/" style="color:#2563eb;font-weight:700">返回首页</a>
-      <span style="color:#cbd5e1"> · </span>
-      <a href="/guides/" style="color:#2563eb;font-weight:700">选号指南</a>
-    </p>
+  <main class="oa-empty">
+    <p class="oa-empty-eyebrow">404</p>
+    <h1 class="oa-empty-title">页面不存在</h1>
+    <p class="oa-empty-text">这个页面可能已移动。去首页看看在售号码，或打开选号指南。</p>
+    <div class="oa-empty-actions">
+      <a class="oa-btn" href="/">返回首页</a>
+      <a class="oa-btn-secondary" href="/guides/">选号指南</a>
+    </div>
   </main>
 </BaseLayout>

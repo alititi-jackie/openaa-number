@@ -25,8 +25,18 @@
     "url": "https://tools.openaa.com/"
   },
   {
+    "id": "box",
+    "label": "Box百宝箱",
+    "url": "https://box.openaa.com/"
+  },
+  {
     "id": "number",
     "label": "Number手机靓号",
     "url": "https://number.openaa.com/"
+  },
+  {
+    "id": "domains",
+    "label": "Domains域名馆",
+    "url": "https://domains.openaa.com/"
   }
 ]

@@ -44,6 +44,10 @@ const canonical = SITE.domain + path;
     <link rel="stylesheet" href="/openaa-ui/layout.css" />
     <link rel="stylesheet" href="/openaa-ui/header.css" />
     <link rel="stylesheet" href="/openaa-ui/footer.css" />
+    <link rel="stylesheet" href="/openaa-ui/navigation.css" />
+    <link rel="stylesheet" href="/openaa-ui/controls.css" />
+    <link rel="stylesheet" href="/openaa-ui/content.css" />
+    <link rel="stylesheet" href="/openaa-ui/feedback.css" />
     {css.map((href) => <link rel="stylesheet" href={href} />)}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script src="/js/ui.js" defer></script>
@@ -54,6 +58,7 @@ const canonical = SITE.domain + path;
     <script is:inline defer src="/openaa-ui/floating-navigation.js"></script>
     <link rel="stylesheet" href="/openaa-ui/progress.css" />
     <script is:inline defer src="/openaa-ui/progress.js"></script>
+    <script is:inline defer src="/openaa-ui/toast.js"></script>
   </head>
   <body>
     <Header />
