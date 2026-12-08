@@ -1,4 +1,4 @@
-.oa-crumbs{font-size:13px;line-height:1.6;color:var(--oa-muted,#6b7280);margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center}
+.oa-crumbs{font-size:13px;line-height:1.6;color:var(--oa-muted,#6b7280);margin:14px 0;display:flex;flex-wrap:wrap;align-items:center}
 .oa-crumbs a{color:var(--oa-muted,#6b7280);text-decoration:none}
 .oa-crumbs a:hover{color:var(--oa-brand,#1a73e8)}
 .oa-crumbs [aria-current]{color:var(--oa-text,#111827);font-weight:600}
