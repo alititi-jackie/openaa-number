@@ -1,41 +1,62 @@
----
-import BaseLayout from '../layouts/BaseLayout.astro';
----
-
-<BaseLayout title="页面不存在 | OpenAA Number" description="这个页面找不到了，可能已被移动或删除。回 OpenAA Number 首页看在售号码，或前往 Go 导航与 OpenAA 主站。" path="/404/">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
-    rel="stylesheet"
-  />
-  <div class="oa-404">
-    <a
-      class="oa-404-brand"
-      href="https://openaa.com/"
-      target="_blank"
-      rel="noopener"
-    >
-      <img src="/logo.png" alt="OpenAA" />
-      <span class="oa-404-word"><em>Open</em>AA</span>
-    </a>
-    <p class="oa-404-tagline">生活在美国，发现更多精彩</p>
-    <p class="oa-404-code">404</p>
-    <p class="oa-404-msg">这个页面找不到了，可能已被移动或删除。</p>
-    <div class="oa-404-actions">
-      <a class="oa-404-btn oa-404-btn-pri" href="/">回首页</a>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>页面不存在 | OpenAA Number</title>
+    <meta
+      name="description"
+      content="这个页面找不到了，可能已被移动或删除。回 OpenAA Number 首页看在售号码，或前往 Go 导航与 OpenAA 主站。"
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/openaa-ui/tokens.css" />
+    <link rel="stylesheet" href="/openaa-ui/content.css" />
+    <style>
+      html,
+      body {
+        background: #fff;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="oa-404">
       <a
-        class="oa-404-btn"
-        href="https://go.openaa.com/"
-        target="_blank"
-        rel="noopener">GO 首页</a
-      >
-      <a
-        class="oa-404-btn"
+        class="oa-404-brand"
         href="https://openaa.com/"
         target="_blank"
-        rel="noopener">OpenAA 主站</a
+        rel="noopener"
       >
+        <img src="/logo.png" alt="OpenAA" />
+        <span class="oa-404-word"><em>Open</em>AA</span>
+      </a>
+      <p class="oa-404-tagline">生活在美国，发现更多精彩</p>
+      <p class="oa-404-code">404</p>
+      <p class="oa-404-msg">这个页面找不到了，可能已被移动或删除。</p>
+      <div class="oa-404-actions">
+        <a class="oa-404-btn oa-404-btn-pri" href="/">回首页</a>
+        <a
+          class="oa-404-btn"
+          href="https://go.openaa.com/"
+          target="_blank"
+          rel="noopener">GO 首页</a
+        >
+        <a
+          class="oa-404-btn"
+          href="https://openaa.com/"
+          target="_blank"
+          rel="noopener">OpenAA 主站</a
+        >
+      </div>
     </div>
-  </div>
-</BaseLayout>
+  </body>
+</html>
