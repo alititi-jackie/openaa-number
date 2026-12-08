@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const revision = '84b10f97db1feb29d2d15611664a17e33d974b88';
+const revision = 'e91ebc516c3cf642ddfd81f9bbd3828f433c7358';
 const files = ["navigation.css","controls.css","content.css","feedback.css","toast.js","floating-navigation.css","floating-navigation.js","progress.css","progress.js","install.css","scripts/install.js","tokens.css","layout.css","header.css","footer.css","sites.json","icons/grid.svg","icons/share.svg","assets/brand/logo.png","assets/brand/logo.webp","assets/brand/favicon.ico","assets/brand/favicon/favicon-16x16.png","assets/brand/favicon/favicon-32x32.png","assets/brand/favicon/apple-touch-icon.png","assets/brand/favicon/android-chrome-192x192.png","assets/brand/favicon/android-chrome-512x512.png","assets/brand/favicon/favicon.ico"];
 for (const path of files) {
   const dest = path.startsWith('assets/brand/') ? 'public/'+path.slice('assets/brand/'.length) : 'public/openaa-ui/'+path;
