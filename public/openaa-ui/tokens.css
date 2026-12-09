@@ -1,4 +1,4 @@
-:root{--oa-page:560px;--oa-content:var(--oa-page);--oa-gutter:16px;--oa-surround:#e2e8f0;--oa-surface:#fff;--oa-shadow:0 0 40px rgba(15,23,42,.12);--oa-brand:#1a73e8;--oa-text:#111827;--oa-muted:#6b7280;--oa-border:#e5e7eb;--oa-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+:root{--oa-page:560px;--oa-content:var(--oa-page);--oa-gutter:16px;--oa-article:960px;--oa-surround:#fdfefe;--oa-surface:#fff;--oa-header-bg:#f2f7fe;--oa-footer-bg:#f2f7fe;--oa-brand:#1a73e8;--oa-text:#111827;--oa-muted:#6b7280;--oa-border:#d5dce6;--oa-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
 @media(min-width:768px){:root{--oa-page:760px}}
 @media(min-width:1024px){:root{--oa-page:960px}}
 @media(min-width:1280px){:root{--oa-page:1040px}}

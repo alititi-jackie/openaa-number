@@ -1,0 +1,18 @@
+:root[data-oa-theme="minimal"]{--oa-brand:#344054;--oa-surround:#fff;--oa-header-bg:#f6f7f9;--oa-footer-bg:#f6f7f9;--oa-border:#d5dce6;--oa-icon-color:#344054}
+:root[data-oa-theme="dark"]{--oa-header-bg:#151d2b;--oa-surface:#151d2b;--oa-brand:#97c6ff;--oa-text:#f1f5f9;--oa-muted:#cbd5e1;--oa-border:#39485e;--oa-icon-color:#e2e8f0;--oa-hover:#314158;--oa-surround:#0b1220}
+:root[data-oa-theme="dark"] :is(.oa-footer,.oa-sitenav,.oa-card){background:var(--oa-surface);color:var(--oa-text)}
+:root[data-oa-theme="dark"] :is(.oa-footer,.oa-sitenav) a{color:var(--oa-text)}
+:root[data-oa-theme="dark"] .oa-sitenav a[aria-current]{color:#14263d;background:#97c6ff}
+:root[data-oa-festival="spring"]{--oa-fest:#ae202c;--oa-gold:#ffcf71;--oa-wash:#ffe4cc;--oa-ornament:"🏮";--oa-trim:#d6a348}
+:root[data-oa-festival="christmas"]{--oa-fest:#075742;--oa-gold:#ffe0a0;--oa-wash:#d8f4e5;--oa-ornament:"❄";--oa-trim:#b53f39}
+:root[data-oa-festival="newyear"]{--oa-fest:#26377a;--oa-gold:#ffda87;--oa-wash:#e6e8ff;--oa-ornament:"✦";--oa-trim:#cf9d40}
+:root[data-oa-festival]{background:var(--oa-surround)}
+:root[data-oa-home][data-oa-festival] body{background:transparent}
+:root[data-oa-festival]:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 85% 360px at 50% -80px,var(--oa-wash),transparent);pointer-events:none;z-index:-1}
+:root[data-oa-festival] body:before,:root[data-oa-festival] body:after{content:var(--oa-ornament);position:fixed;top:5px;left:3vw;pointer-events:none;font-size:30px;color:var(--oa-trim);opacity:.82}
+:root[data-oa-festival] body:after{left:auto;right:3vw;top:96px}
+@media(max-width:900px){:root[data-oa-festival] body:after{display:none}}
+:root[data-oa-festival] .oa-header{background:linear-gradient(110deg,var(--oa-fest),color-mix(in srgb,var(--oa-fest),black 18%));border-color:var(--oa-gold);--oa-brand:var(--oa-gold);--oa-icon-color:white;--oa-hover:#ffffff24}
+:root[data-oa-festival] .oa-header :is(.oa-brand,.oa-brand-word small){color:white}
+:root[data-oa-festival] .oa-menu{--oa-hover:var(--oa-border)}
+:root[data-oa-festival] .oa-footer{box-shadow:inset 0 2px var(--oa-gold)}

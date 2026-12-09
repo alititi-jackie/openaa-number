@@ -1,10 +1,9 @@
-/* 指南与说明页正文样式（沿用旧站数值；页头页脚由全站 chrome.css 负责） */
+/* 指南与说明页业务样式（边框与正文排版由 openaa-ui 负责：layout.css / content.css） */
 * { box-sizing: border-box; }
 html { font-size: 16px; scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-  background: linear-gradient(90deg, #d9dce3 0%, #eef0f4 28%, #eef0f4 72%, #d9dce3 100%);
   color: #18202a;
   line-height: 1.8;
 }
@@ -15,23 +14,15 @@ a { color: #1769d2; text-decoration: none; }
   max-width: 1040px;
   min-height: 50vh;
   margin: 0 auto;
-  background: #fff;
-  box-shadow: 0 0 40px rgba(15, 23, 42, .12);
 }
-.guide-main { margin: 0; padding: 14px 16px 24px; background: #fff; }
+.guide-main { margin: 0 0 28px; padding: clamp(20px, 4vw, 34px); background: #fff; border: 1px solid var(--oa-border); border-radius: 16px; }
 
-.guide-main h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
-.guide-main h2 { font-size: 21px; line-height: 1.45; margin: 30px 0 10px; }
-.guide-main h3 { font-size: 17px; margin: 22px 0 8px; }
-.guide-main p, .guide-main li { color: #374151; }
-.lead { font-size: 17px; color: #475569; }
-.note, .cta { border: 1px solid #e4eaf1; border-radius: 14px; padding: 16px; background: #fbfdff; margin: 18px 0; }
+.note, .cta { border: 1px solid var(--oa-border); border-radius: 14px; padding: 16px; margin: 18px 0; }
 .note { background: #eff6ff; border-color: #dbeafe; }
-.cta { background: #f8fbff; }
+
 .cta strong { display: block; font-size: 18px; margin-bottom: 6px; }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-.meta { font-size: 13px; color: #64748b; }
-.related { margin-top: 32px; padding-top: 18px; border-top: 1px solid #e5e7eb; }
+.related { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--oa-border); }
 .related ul { padding-left: 20px; }
 .guide-main table { border-collapse: collapse; }
 .guide-main th, .guide-main td { padding: 4px 8px; text-align: left; vertical-align: top; }

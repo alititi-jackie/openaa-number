@@ -6,7 +6,7 @@ interface Props {
   description: string;
   path: string;
   ogType?: string;
-  jsonLd?: Record<string, unknown> | null;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[] | null;
 }
 
 const { title, description, path, ogType = 'website', jsonLd = null } = Astro.props;
@@ -20,8 +20,10 @@ const { title, description, path, ogType = 'website', jsonLd = null } = Astro.pr
         <button type="submit" aria-label="搜索">搜索</button>
       </form>
     </div>
-    <main class="guide-main">
-      <slot />
-    </main>
+    <div class="oa-wrap-article">
+      <main class="guide-main oa-content">
+        <slot />
+      </main>
+    </div>
   </div>
 </BaseLayout>
