@@ -7,8 +7,8 @@ a.oa-card:hover{border-color:var(--oa-brand,#1a73e8)}
 .oa-content h2{font-size:21px;line-height:1.45;font-weight:700;color:var(--oa-text,#111827);margin:30px 0 12px;padding-left:12px;border-left:4px solid var(--oa-brand,#1a73e8)}
 .oa-content h3{font-size:17px;line-height:1.5;font-weight:700;color:var(--oa-text,#111827);margin:22px 0 8px}
 .oa-content p{margin:0 0 14px}
-.oa-content a{color:var(--oa-brand,#1a73e8);text-decoration:none;text-underline-offset:3px}
-.oa-content a:hover{text-decoration:underline}
+.oa-content a:not(.oa-btn):not(.oa-btn-secondary){color:var(--oa-brand,#1a73e8);text-decoration:none;text-underline-offset:3px}
+.oa-content a:not(.oa-btn):not(.oa-btn-secondary):hover{text-decoration:underline}
 .oa-content ul,.oa-content ol{margin:0 0 12px;padding-left:22px}
 .oa-content li{margin:7px 0}
 .oa-article-meta{font-size:13px;line-height:1.6;color:var(--oa-muted,#6b7280);margin:0 0 14px}

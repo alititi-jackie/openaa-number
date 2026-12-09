@@ -10,11 +10,11 @@
     },
     "guides/212-phone-number/index.html": {
       "widths": "all",
-      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）；ui 0.20.0 修复正文链接规则覆盖按钮字色，文末主按钮白字恢复可见（Feng 2026-12-09）"
     },
     "guides/buying-checklist/index.html": {
       "widths": "all",
-      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）；ui 0.20.0 修复正文链接规则覆盖按钮字色，文末主按钮白字恢复可见（Feng 2026-12-09）"
     },
     "about/index.html": {
       "widths": "all",
@@ -22,7 +22,7 @@
     },
     "purchase-guide/index.html": {
       "widths": "all",
-      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）；ui 0.20.0 修复正文链接规则覆盖按钮字色，文末主按钮白字恢复可见（Feng 2026-12-09）"
     }
   }
 }
