@@ -9,7 +9,7 @@
  * Same shape as the EN/Tools gates (family standard, 2026-12-09): the comparison
  * target is always the PR's own base, so nothing goes stale. Intentional
  * visual changes are registered in the allow file with a reason.
- * (Gate wired into the workflow 2026-12-09; wiring verified by a comment-only smoke PR.)
+ * (Gate wired into the workflow 2026-12-09; wiring verified by a comment-only smoke PR (final run).)
  */
 import fs from 'node:fs';
 import assert from 'node:assert';
