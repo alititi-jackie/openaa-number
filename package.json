@@ -4,7 +4,8 @@
     "astro": "^7.3.8"
   },
   "devDependencies": {
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "@playwright/test": "1.51.1"
   },
   "name": "openaa-number",
   "private": true,
@@ -13,7 +14,8 @@
     "dev": "astro dev",
     "preview": "astro preview",
     "validate": "node scripts/validate.mjs",
-    "prebuild": "node scripts/sync-openaa-ui.mjs"
+    "prebuild": "node scripts/sync-openaa-ui.mjs",
+    "gate": "node tools/pr-gate.mjs"
   },
   "type": "module",
   "version": "0.1.0"

@@ -11,7 +11,7 @@ interface Props {
   path: string; // 站内路径，如 /guides/212-phone-number/
   css?: string[]; // 页面级样式（public/css 下）
   ogType?: string;
-  jsonLd?: Record<string, unknown> | null;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[] | null;
 }
 
 const { title, description, path, css = [], ogType = 'website', jsonLd = null } = Astro.props;
@@ -22,6 +22,9 @@ const canonical = SITE.domain + path;
 <html lang="zh-CN" class="oa-layout">
   <head>
     <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/openaa-ui/themes/theme.css" />
+    <script is:inline src="/openaa-ui/config.js"></script>
+    <script is:inline src="/openaa-ui/themes/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -31,11 +34,11 @@ const canonical = SITE.domain + path;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://img.openaa.com/logo.png" />
+    <meta property="og:image" content="https://number.openaa.com/logo.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://img.openaa.com/logo.png" />
+    <meta name="twitter:image" content="https://number.openaa.com/logo.png" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -56,6 +59,9 @@ const canonical = SITE.domain + path;
     <script is:inline defer src="/openaa-ui/scripts/install.js"></script>
     <link rel="stylesheet" href="/openaa-ui/floating-navigation.css" />
     <script is:inline defer src="/openaa-ui/floating-navigation.js"></script>
+    <link rel="stylesheet" href="/openaa-ui/progress-reading.css" />
+    <script is:inline defer src="/openaa-ui/progress-reading.js"></script>
+    <script is:inline defer src="/openaa-ui/scripts/actions.js"></script>
     <link rel="stylesheet" href="/openaa-ui/progress.css" />
     <script is:inline defer src="/openaa-ui/progress.js"></script>
     <script is:inline defer src="/openaa-ui/toast.js"></script>

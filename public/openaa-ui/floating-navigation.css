@@ -2,7 +2,7 @@
 @media(max-width:1279px){.oa-floating-navigation{--oa-floating-width:960px}}
 @media(max-width:1023px){.oa-floating-navigation{--oa-floating-width:760px}}
 @media(max-width:767px){.oa-floating-navigation{--oa-floating-width:560px}}
-.oa-floating-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #e2e8f0;border-radius:50%;background:#fff;color:#334155;box-shadow:0 2px 8px rgba(15,23,42,.10);cursor:pointer;transition:background-color .15s,color .15s}
+.oa-floating-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--oa-border);border-radius:50%;background:#fff;color:#334155;box-shadow:0 2px 8px rgba(15,23,42,.10);cursor:pointer;transition:background-color .15s,color .15s}
 .oa-floating-button svg{width:22px;height:22px}
 .oa-floating-button[hidden],.oa-floating-navigation[hidden]{display:none!important}
 @media(hover:hover){.oa-floating-button:hover{background:#f8fafc;color:#1a73e8}}

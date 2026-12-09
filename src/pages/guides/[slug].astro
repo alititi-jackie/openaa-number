@@ -2,6 +2,9 @@
 import GuideLayout from '../../layouts/GuideLayout.astro';
 import guidesData from '../../data/guides.json';
 import { SITE } from '../../config/site';
+import guideDates from '../../data/guide-dates.json';
+import guideFaq from '../../data/guide-faq.json';
+import { enhanceBody } from '../../lib/article';
 
 const bodies = import.meta.glob('../../content/guides/*.html', {
   query: '?raw',
@@ -15,16 +18,44 @@ export function getStaticPaths() {
 
 const { guide } = Astro.props;
 const key = Object.keys(bodies).find((k) => k.endsWith(`/${guide.slug}.html`));
-const body = key ? bodies[key] : '';
+const rawBody = key ? bodies[key] : '';
 const path = `/guides/${guide.slug}/`;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: guide.h1,
-  mainEntityOfPage: SITE.domain + path,
-  author: { '@type': 'Organization', name: 'OpenAA Number' },
-  publisher: { '@type': 'Organization', name: 'OpenAA Number' },
-};
+const dates = guideDates[guide.slug];
+const body = enhanceBody(rawBody, `选号指南 · 发布 ${dates.publishedAt} · 更新 ${dates.updatedAt}`);
+const faq = guideFaq[guide.slug] ?? [];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.h1,
+    description: guide.description,
+    datePublished: dates.publishedAt,
+    dateModified: dates.updatedAt,
+    mainEntityOfPage: SITE.domain + path,
+    author: { '@type': 'Organization', name: 'OpenAA Number' },
+    publisher: { '@type': 'Organization', name: 'OpenAA Number' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain + '/' },
+      { '@type': 'ListItem', position: 2, name: '选号指南', item: SITE.domain + '/guides/' },
+      { '@type': 'ListItem', position: 3, name: guide.h1 },
+    ],
+  },
+  ...(faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }]
+    : []),
+];
 ---
 
 <GuideLayout title={guide.title} description={guide.description} path={path} ogType="article" jsonLd={jsonLd}>

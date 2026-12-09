@@ -1,11 +1,12 @@
 ---
 import GuideLayout from '../../layouts/GuideLayout.astro';
 import pagesData from '../../data/pages.json';
+import { enhanceBody } from '../../lib/article';
 import body from '../../content/pages/guides-hub.html?raw';
 
 const meta = pagesData.hub;
 ---
 
 <GuideLayout title={meta.title} description={meta.description} path="/guides/">
-  <Fragment set:html={body} />
+  <Fragment set:html={enhanceBody(body)} />
 </GuideLayout>

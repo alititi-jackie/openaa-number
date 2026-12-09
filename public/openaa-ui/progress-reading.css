@@ -1,0 +1,8 @@
+/* 阅读进度条 oa-readprogress（0.9.0 收编）：文章页随滚动增长的阅读进度，
+   顶置 3px、品牌蓝、无轨道。与顶部加载进度条 oa-progress 是两件东西：
+   oa-progress 是点链接时的导航加载反馈，本条是阅读位置指示。
+   规格源自 Go 指南文章页现行内联款（#progress），收编后各站不得再逐页内联。
+   标记：<div class="oa-readprogress" aria-hidden="true"></div> 并引
+   progress-reading.js；页面没有该元素时脚本会自动生成。 */
+.oa-readprogress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--oa-brand,#1a73e8);z-index:200;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.oa-readprogress{display:none}}
