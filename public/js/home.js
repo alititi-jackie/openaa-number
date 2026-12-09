@@ -7,20 +7,28 @@
   var nmHeader = document.querySelector('.oa-header');
   var nmControls = document.querySelector('.nm-sticky-controls');
   var nmCategory = document.querySelector('.nm-category-wrap');
+  var nmSitenav = document.querySelector('.oa-sitenav');
+  var nmSearchBar = document.querySelector('.nm-search-sticky');
   function nmMeasureSticky() {
     var header = nmHeader ? nmHeader.getBoundingClientRect().height : 0;
     var controls = nmControls ? nmControls.getBoundingClientRect().height : 0;
     var category = nmCategory ? nmCategory.getBoundingClientRect().height : 0;
+    var sitenav = nmSitenav ? nmSitenav.getBoundingClientRect().height : 0;
+    var searchBar = nmSearchBar ? nmSearchBar.getBoundingClientRect().height : 0;
     var style = document.documentElement.style;
     style.setProperty('--nm-header-height', header + 'px');
     style.setProperty('--nm-category-height', category + 'px');
     style.setProperty('--nm-stack-height', (header + controls) + 'px');
+    /* While searching, the search box sticks under the sitenav and the
+       results panel sticks right below the search box. */
+    style.setProperty('--nm-search-top', (header + sitenav) + 'px');
+    style.setProperty('--nm-results-top', (header + sitenav + searchBar) + 'px');
     return header + controls;
   }
   nmMeasureSticky();
   if (typeof ResizeObserver !== 'undefined') {
     var nmStickyObserver = new ResizeObserver(nmMeasureSticky);
-    [nmHeader, nmControls, nmCategory].forEach(function (el) {
+    [nmHeader, nmControls, nmCategory, nmSitenav, nmSearchBar].forEach(function (el) {
       if (el) nmStickyObserver.observe(el);
     });
   }
@@ -471,6 +479,7 @@
     var hasFresh = !!(freshGrid && freshGrid.querySelector('.nm-number-card'));
     if (!query) {
       if (results) { results.hidden = true; results.classList.remove('nm-search-results-active'); }
+      if (nmSearchBar) nmSearchBar.classList.remove('nm-searching');
       sections.forEach(function (key) { var el = document.getElementById(key); if (el) el.hidden = false; });
       if (freshSection) freshSection.hidden = !hasFresh;
       return;
@@ -478,6 +487,7 @@
     sections.forEach(function (key) { var el = document.getElementById(key); if (el) el.hidden = true; });
     if (freshSection) freshSection.hidden = true;
     if (results) { results.hidden = false; results.classList.add('nm-search-results-active'); }
+    if (nmSearchBar) nmSearchBar.classList.add('nm-searching');
     var matched = allCards().filter(function (card) { return cardMatches(card, query, digits); });
     if (count) count.textContent = matched.length ? '找到 ' + matched.length + ' 个号码' : '没有找到符合条件的号码';
     if (grid) {
@@ -493,10 +503,22 @@
 
   var nmSearchForm = document.getElementById('nmSearchForm');
   var nmSearchInput = document.getElementById('nmSearchInput');
+  var nmSearchClear = document.getElementById('nmSearchClear');
+  function syncNmSearchClear() {
+    if (nmSearchClear && nmSearchInput) nmSearchClear.hidden = !nmSearchInput.value;
+  }
+  if (nmSearchClear && nmSearchInput) {
+    nmSearchClear.addEventListener('click', function () {
+      nmSearchInput.value = '';
+      runNmSearch('');
+      syncNmSearchClear();
+      nmSearchInput.focus();
+    });
+  }
   if (nmSearchForm) nmSearchForm.addEventListener('submit', function (event) { event.preventDefault(); runNmSearch(); });
   if (nmSearchInput) {
-    nmSearchInput.addEventListener('input', function () { runNmSearch(); });
-    nmSearchInput.addEventListener('search', function () { runNmSearch(); });
+    nmSearchInput.addEventListener('input', function () { runNmSearch(); syncNmSearchClear(); });
+    nmSearchInput.addEventListener('search', function () { runNmSearch(); syncNmSearchClear(); });
   }
 
   /* ---------- 初始化 ---------- */
@@ -505,6 +527,7 @@
   if (initialQuery) {
     if (nmSearchInput && !nmSearchInput.value) nmSearchInput.value = initialQuery;
     runNmSearch(initialQuery);
+    syncNmSearchClear();
     var searchSection = document.getElementById('number-search');
     if (searchSection) searchSection.scrollIntoView();
   } else if (location.hash) {

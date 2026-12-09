@@ -17,6 +17,7 @@ const { title, description, path, ogType = 'website', jsonLd = null } = Astro.pr
     <div class="nm-guide-search">
       <form action="/" method="get" role="search">
         <input type="search" name="q" aria-label="搜索号码" placeholder="搜索号码、区号或尾号" autocomplete="off" />
+        <button type="reset" class="nm-guide-clear" aria-label="清空搜索" tabindex="-1">×</button>
         <button type="submit" aria-label="搜索">搜索</button>
       </form>
     </div>
