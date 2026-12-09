@@ -39,6 +39,9 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/number-base" "origin/${{ github.base_ref }}"
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/number-base/node_modules"
           (cd "$RUNNER_TEMP/number-base" && npm run build)
+                - name: Install Chromium for the render gate
+                        if: github.event_name == 'pull_request'
+                                run: npx playwright install --with-deps chromium
       - name: Render gate (screenshots vs the PR base)
         if: github.event_name == 'pull_request'
         run: node tools/pr-gate.mjs "$RUNNER_TEMP/number-base/dist"
