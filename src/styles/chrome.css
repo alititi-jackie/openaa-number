@@ -1,20 +1,10 @@
 :root {
-  --brand: #1a73e8;
-  --brand-dark: #1765cc;
-  --brand-soft: #eff6ff;
   --bg: #ffffff;
-  --bg-soft: #f8fafc;
   --text: #111827;
-  --text-2: #4b5563;
-  --text-3: #6b7280;
-  --border: #e5e7eb;
-  --radius: 12px;
-  --maxw: 960px;
-  --maxw-article: 760px;
   --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
 }
 
-/* 旧 .site-header / .sites-menu / .site-footer 等页头页脚样式已随 openaa-ui
-   统一移除：全站页眉页脚现由 src/components/Header.astro / Footer.astro +
-   /openaa-ui/*.css 提供，旧类名全仓无引用。本文件仅保留 :root 变量，
-   site.css 的 body 基础样式等仍在用 var(--font)/var(--text)/var(--bg)。 */
+/* 本文件只保留仍在用的基础变量（site.css 的 body 样式用 var(--font)/var(--text)/var(--bg)）。
+   旧 .site-header / .sites-menu / .site-footer 等页头页脚样式已随 openaa-ui 统一移除：
+   全站页眉页脚现由 src/components/Header.astro / Footer.astro + /openaa-ui/*.css 提供。
+   其余旧变量（--brand、--maxw 等）全仓无引用，已一并清理。 */

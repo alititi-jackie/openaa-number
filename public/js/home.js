@@ -3,21 +3,17 @@
 (function () {
   'use strict';
 
-  /* Keep the local sticky controls flush with the shared header. */
+  /* Measure the sticky stack (header + primary nav) so anchor landings
+     and the searching-state bars sit flush below it. */
   var nmHeader = document.querySelector('.oa-header');
-  var nmControls = document.querySelector('.nm-sticky-controls');
-  var nmCategory = document.querySelector('.nm-category-wrap');
   var nmSitenav = document.querySelector('.oa-sitenav');
   var nmSearchBar = document.querySelector('.nm-search-sticky');
   function nmMeasureSticky() {
     var header = nmHeader ? nmHeader.getBoundingClientRect().height : 0;
-    var controls = nmControls ? nmControls.getBoundingClientRect().height : 0;
-    var category = nmCategory ? nmCategory.getBoundingClientRect().height : 0;
     var sitenav = nmSitenav ? nmSitenav.getBoundingClientRect().height : 0;
     var searchBar = nmSearchBar ? nmSearchBar.getBoundingClientRect().height : 0;
     var style = document.documentElement.style;
     style.setProperty('--nm-header-height', header + 'px');
-    style.setProperty('--nm-category-height', category + 'px');
     style.setProperty('--nm-stack-height', (header + sitenav) + 'px');
     /* While searching, the search box sticks under the sitenav and the
        results panel sticks right below the search box. */
@@ -28,7 +24,7 @@
   nmMeasureSticky();
   if (typeof ResizeObserver !== 'undefined') {
     var nmStickyObserver = new ResizeObserver(nmMeasureSticky);
-    [nmHeader, nmControls, nmCategory, nmSitenav, nmSearchBar].forEach(function (el) {
+    [nmHeader, nmSitenav, nmSearchBar].forEach(function (el) {
       if (el) nmStickyObserver.observe(el);
     });
   }

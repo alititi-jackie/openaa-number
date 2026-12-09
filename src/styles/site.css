@@ -1,15 +1,6 @@
-/* 本站覆盖：内容宽与家族标准一致的 1040px；页头吸顶。 */
-:root {
-  --maxw: 1040px;
-}
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-/* 全站基础（指南页与首页各自的样式文件会再细化） */
+/* 全站基础（指南页与首页各自的样式文件会再细化）。
+   变量 --font / --text / --bg 定义在 chrome.css；页头页脚由 openaa-ui 提供，
+   旧 .site-header 等本地页头样式已无引用，删除。 */
 body {
   margin: 0;
   font-family: var(--font);
