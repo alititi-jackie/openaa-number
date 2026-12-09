@@ -618,22 +618,22 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-contact-link span { color:#64748b; font-weight:600; font-size:12px; }
 
-          .nm-sticky-controls { position:sticky; top:var(--nm-header-height,57px); z-index:90; margin:0 -12px 12px; background:#fff; box-shadow:0 6px 18px rgba(15,23,42,.06); }
-          .nm-category-wrap { margin:0; padding:8px 12px; background:#f4f4f7; border-bottom:1px solid #e2e8f0; }
+          
+          
 
-          .nm-category-shell { display:flex; align-items:center; gap:8px; }
+          
 
-          .nm-category-scroller { flex:1; min-width:0; display:flex; gap:8px; overflow-x:auto; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+          
 
-          .nm-category-scroller::-webkit-scrollbar { display:none; }
+          
 
-          .nm-cat-chip { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 14px; border-radius:999px; border:1px solid #e5e7eb; background:#fff; color:#334155; font-size:14px; font-weight:800; white-space:nowrap; box-shadow:0 1px 3px rgba(15,23,42,.04); transition:background .15s ease, color .15s ease, border-color .15s ease; }
+          
 
-          .nm-cat-chip.active, .nm-cat-chip:active { background:#1a73e8; border-color:#1a73e8; color:#fff; }
+          
 
           .nm-arrow { display:none; flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid #dbeafe; background:#fff; color:#1a73e8; font-size:20px; font-weight:900; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(15,23,42,.08); }
 
-          .nm-search-sticky{margin:0;padding:8px 12px;background:#fff;border-bottom:1px solid #e5e7eb;scroll-margin-top:calc(var(--nm-header-height,57px) + var(--nm-category-height,53px))}
+          .nm-search-sticky{margin:0;padding:8px 12px;background:#fff;border-bottom:1px solid #e5e7eb;scroll-margin-top:calc(var(--nm-header-height,57px) + 41px)}
 
           .nm-search-form{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin:0}
 
