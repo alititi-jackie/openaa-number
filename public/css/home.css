@@ -607,7 +607,7 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-hero-contact-cta:focus-visible { outline:3px solid rgba(26,115,232,.3); outline-offset:3px; }
 
-          #contact { scroll-margin-top:calc(var(--nm-stack-height,170px) + 8px); }
+          #contact, #top { scroll-margin-top:calc(var(--nm-stack-height,170px) + 8px); }
 
           html { scroll-behavior:smooth; }
 @media (prefers-reduced-motion: reduce){ html { scroll-behavior:auto; }}
