@@ -3,6 +3,7 @@ name: Build and deploy to Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -20,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -30,12 +33,29 @@ jobs:
         run: npm run build
       - name: Validate
         run: npm run validate
+      - name: Build the PR base for the render gate
+        if: github.event_name == 'pull_request'
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/number-base" "origin/${{ github.base_ref }}"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/number-base/node_modules"
+          (cd "$RUNNER_TEMP/number-base" && npm run build)
+      - name: Render gate (screenshots vs the PR base)
+        if: github.event_name == 'pull_request'
+        run: node tools/pr-gate.mjs "$RUNNER_TEMP/number-base/dist"
+      - name: Save gate screenshots
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-gate-screens
+          path: screens/
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
           name: github-pages-${{ github.run_attempt }}
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     environment:
       name: github-pages
