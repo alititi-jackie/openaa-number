@@ -1,3 +1,28 @@
 {
-  "pages": {}
+  "pages": {
+    "index.html": {
+      "widths": "all",
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+    },
+    "guides/index.html": {
+      "widths": "all",
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+    },
+    "guides/212-phone-number/index.html": {
+      "widths": "all",
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+    },
+    "guides/buying-checklist/index.html": {
+      "widths": "all",
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+    },
+    "about/index.html": {
+      "widths": "all",
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+    },
+    "purchase-guide/index.html": {
+      "widths": "all",
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+    }
+  }
 }

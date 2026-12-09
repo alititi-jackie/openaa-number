@@ -74,19 +74,15 @@
   window.showToast = showToast;
 
   /* ---------- 分类条 ---------- */
-  function scrollNmCats(dir) {
-    var el = document.getElementById('nmCategoryScroller');
-    if (!el) return;
-    el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.72), behavior: 'smooth' });
-  }
-  window.scrollNmCats = scrollNmCats;
 
   function setNmActive(hash) {
-    document.querySelectorAll('.nm-cat-chip').forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('href') === hash);
+    document.querySelectorAll('.oa-sitenav a').forEach(function (a) {
+      var on = a.getAttribute('href') === hash;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
-  document.querySelectorAll('.nm-cat-chip').forEach(function (a) {
+  document.querySelectorAll('.oa-sitenav a').forEach(function (a) {
     a.addEventListener('click', function () { setNmActive(a.getAttribute('href')); });
   });
   if (location.hash) setNmActive(location.hash);

@@ -1,6 +1,8 @@
 ---
 import { SITE } from '../config/site';
 import sites from '../config/openaa-sites.json';
+interface Props { navCurrent?: string }
+const { navCurrent } = Astro.props;
 ---
 
 <header class="oa-header">
@@ -47,3 +49,15 @@ import sites from '../config/openaa-sites.json';
     </div>
   </div>
 </header>
+<nav class="oa-sitenav" aria-label="号码导航">
+  <div class="oa-sitenav-in">
+    <a href="/#top" class={navCurrent === "home" ? "on" : undefined} aria-current={navCurrent === "home" ? "page" : undefined}>全部号码</a>
+    <a href="/#triple">纽约三连号</a>
+    <a href="/#quad">四连号</a>
+    <a href="/#other">精品好记号</a>
+    <a href="/#contact">联系方式</a>
+    <a href="/purchase-notice/" class={navCurrent === "notice" ? "on" : undefined} aria-current={navCurrent === "notice" ? "page" : undefined}>购买须知</a>
+    <a href="/guides/" class={navCurrent === "guides" ? "on" : undefined} aria-current={navCurrent === "guides" ? "page" : undefined}>选号指南</a>
+  </div>
+</nav>
+
