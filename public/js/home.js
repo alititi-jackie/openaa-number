@@ -76,8 +76,9 @@
   /* ---------- 分类条 ---------- */
 
   function setNmActive(hash) {
+    var target = (hash || '').replace(/^\//, '');
     document.querySelectorAll('.oa-sitenav a').forEach(function (a) {
-      var on = a.getAttribute('href') === hash;
+      var on = (a.getAttribute('href') || '').replace(/^\//, '') === target;
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
