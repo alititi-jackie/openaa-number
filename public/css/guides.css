@@ -27,16 +27,11 @@ a { color: #1769d2; text-decoration: none; }
 .guide-main table { border-collapse: collapse; }
 .guide-main th, .guide-main td { padding: 4px 8px; text-align: left; vertical-align: top; }
 
-/* 指南页吸顶号码搜索条（提交到首页搜索） */
+/* 指南页号码搜索条（提交到首页搜索；按全站口径搜索框不吸顶） */
 .nm-guide-search {
-  position: sticky;
-  top: 61px;
-  z-index: 49;
   padding: 8px 16px;
   background: rgba(255, 255, 255, .97);
   border-bottom: 1px solid #e5e7eb;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .nm-guide-search form { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; }
 .nm-guide-search input {
