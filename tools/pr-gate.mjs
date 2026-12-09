@@ -22,13 +22,11 @@ if (!before) throw new Error('usage: pr-gate.mjs <baseline-dist-dir> [current-di
 
 const routes = [
   'index.html',
-  'tools/temperature/index.html',
-  'tools/401k-calculator/401k-shi-shenme-xinshou-rumen/index.html',
-  'usa/dmv/ny-dmv-6-points/index.html',
-  'usa/life-ledger/index.html',
-  'usa/nyc-attractions/index.html',
+  'guides/index.html',
+  'guides/212-phone-number/index.html',
+  'guides/buying-checklist/index.html',
   'about/index.html',
-  'privacy/index.html',
+  'purchase-guide/index.html',
 ];
 const widths = [390, 1280];
 
