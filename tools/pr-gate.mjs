@@ -9,7 +9,7 @@
  * Same shape as the EN/Tools gates (family standard, 2026-12-09): the comparison
  * target is always the PR's own base, so nothing goes stale. Intentional
  * visual changes are registered in the allow file with a reason.
- * (Gate wired into the workflow 2026-12-09.)
+ * (Gate wired into the workflow 2026-12-09; wiring verified by a comment-only smoke PR (final run, on the pinned ubuntu-24.04 runner).)
  */
 import fs from 'node:fs';
 import assert from 'node:assert';
@@ -22,13 +22,11 @@ if (!before) throw new Error('usage: pr-gate.mjs <baseline-dist-dir> [current-di
 
 const routes = [
   'index.html',
-  'tools/temperature/index.html',
-  'tools/401k-calculator/401k-shi-shenme-xinshou-rumen/index.html',
-  'usa/dmv/ny-dmv-6-points/index.html',
-  'usa/life-ledger/index.html',
-  'usa/nyc-attractions/index.html',
+  'guides/index.html',
+  'guides/212-phone-number/index.html',
+  'guides/buying-checklist/index.html',
   'about/index.html',
-  'privacy/index.html',
+  'purchase-guide/index.html',
 ];
 const widths = [390, 1280];
 
