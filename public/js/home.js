@@ -18,12 +18,12 @@
     var style = document.documentElement.style;
     style.setProperty('--nm-header-height', header + 'px');
     style.setProperty('--nm-category-height', category + 'px');
-    style.setProperty('--nm-stack-height', (header + controls) + 'px');
+    style.setProperty('--nm-stack-height', (header + sitenav) + 'px');
     /* While searching, the search box sticks under the sitenav and the
        results panel sticks right below the search box. */
     style.setProperty('--nm-search-top', (header + sitenav) + 'px');
     style.setProperty('--nm-results-top', (header + sitenav + searchBar) + 'px');
-    return header + controls;
+    return header + sitenav;
   }
   nmMeasureSticky();
   if (typeof ResizeObserver !== 'undefined') {
