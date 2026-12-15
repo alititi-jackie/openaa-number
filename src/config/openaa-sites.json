@@ -6,13 +6,18 @@
   },
   {
     "id": "go",
-    "label": "Go导航",
+    "label": "Go搜索",
     "url": "https://go.openaa.com/"
   },
   {
     "id": "en",
     "label": "EN英语",
     "url": "https://en.openaa.com/"
+  },
+  {
+    "id": "nav",
+    "label": "Nav导航",
+    "url": "https://nav.openaa.com/"
   },
   {
     "id": "dmv",
