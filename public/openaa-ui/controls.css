@@ -1,7 +1,7 @@
 .oa-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--oa-brand,#1a73e8);border-radius:12px;background:var(--oa-brand,#1a73e8);color:#fff;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;font-family:inherit;transition:background-color .15s,border-color .15s}
 .oa-btn:hover{background:#1765cc;border-color:#1765cc}
 .oa-btn:active{background:#185abc}
-.oa-btn-secondary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#334155;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;font-family:inherit;transition:background-color .15s,border-color .15s}
+.oa-btn-secondary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--oa-border,#d5dce6);border-radius:12px;background:#fff;color:#334155;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;font-family:inherit;transition:background-color .15s,border-color .15s}
 .oa-btn-secondary:hover{background:#f8fafc;border-color:#94a3b8;color:#111827}
 .oa-btn-sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:10px}
 .oa-btn-block{display:flex;width:100%}
