@@ -1,0 +1,23 @@
+/* 二级分类栏 oa-subnav（0.9.0 收编）：栏目内二级导航条，卡片式容器 + 胶囊项，
+   与一级 oa-sitenav 的下划线选中语言刻意区分。规格源自 Go nav 板块现行款
+   （.sitenav.nav-categories），颜色对齐家族 token；不吸顶，横滚隐藏滚动条。
+   标记：<nav class="oa-subnav" aria-label="…"><div class="oa-subnav-in">
+   <a href="…">分类</a><a href="…" class="on">当前分类</a>…</div></nav>
+   当前项用 .on 或 aria-current="page"。
+   0.18.0：条目可为 <button>（页内筛选式二级导航，如工具站景点/品牌筛选），
+   与链接款同式，当前项同样用 .on（按钮另可由 JS 同步 aria-pressed/aria-selected）。 */
+.oa-subnav{--oa-subnav-bg:#f4f6fa;box-sizing:border-box;width:calc(100% - 2*var(--oa-gutter,16px));max-width:calc(var(--oa-content,1040px) - 2*var(--oa-gutter,16px));margin:14px auto 12px;overflow:hidden;border:1px solid var(--oa-border,#e5e7eb);border-radius:12px;background:var(--oa-subnav-bg)}
+.oa-subnav-in{box-sizing:border-box;display:flex;flex-wrap:nowrap;gap:4px;width:100%;padding:5px 7px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.oa-subnav-in::-webkit-scrollbar{display:none}
+.oa-subnav a,.oa-subnav button{flex:0 0 auto;white-space:nowrap;padding:8px 12px;border:0;border-radius:8px;background:none;font-family:inherit;color:#525f70;font-size:13px;line-height:1.4;text-decoration:none;cursor:pointer}
+.oa-subnav a:hover,.oa-subnav button:hover{background:#e9eef7;color:#1765cc}
+.oa-subnav a.on,.oa-subnav button.on,.oa-subnav a[aria-current="page"]{background:var(--oa-surface,#fff);color:#1765cc;font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+@media(max-width:640px){.oa-subnav{margin:12px auto 10px}.oa-subnav-in{padding:5px;gap:3px}.oa-subnav a,.oa-subnav button{padding:8px 10px;font-size:12px}}
+
+/* 三级页内跳转行 oa-jump（0.18.0 收编）：页内锚点跳转的小胶囊行，规格源自
+   Go nav 板块现行款（.jump）；不吸顶，横滚隐藏滚动条，宽度随所在内容列。
+   标记：<nav class="oa-jump" aria-label="…"><a href="#…">小节</a>…</nav> */
+.oa-jump{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:0 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.oa-jump::-webkit-scrollbar{display:none}
+.oa-jump a{flex:0 0 auto;padding:7px 11px;border:1px solid var(--oa-border,#d5dce6);border-radius:999px;background:var(--oa-surface,#fff);color:#475569;font-size:12px;line-height:1.4;white-space:nowrap;text-decoration:none}
+.oa-jump a:hover{border-color:#bfdbfe;background:#eff6ff;color:#1765cc}

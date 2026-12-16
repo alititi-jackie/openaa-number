@@ -18,3 +18,6 @@ select.oa-field{appearance:auto}
 .oa-search input::placeholder{color:#9ca3af}
 .oa-search button{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--oa-brand,#1a73e8);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .oa-search button:hover{background:#1765cc}
+.oa-search .oa-search-clear{flex:0 0 auto;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:transparent;color:var(--oa-muted,#6b7280);font-size:18px;line-height:1}
+.oa-search .oa-search-clear:hover{background:rgba(26,115,232,.08);color:var(--oa-text,#111827)}
+.oa-search .oa-search-clear[hidden]{display:none}

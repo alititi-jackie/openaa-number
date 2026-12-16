@@ -4,7 +4,7 @@ import {resolve, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parse} from 'parse5';
 
-const revision = '46a13df88ac7d1eea596dbc8388f55a56f94e7b4';
+const revision = '78ab4aec02c18c3bc46161b0d58d45519c1eaec2';
 const upstream = 'https://raw.githubusercontent.com/alititi-jackie/openaa-ui/' + revision + '/';
 const cache = resolve('node_modules/.cache/openaa-family', revision);
 const [directory, origin] = process.argv.slice(2);
