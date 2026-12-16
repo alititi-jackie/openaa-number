@@ -5,12 +5,13 @@
   },
   "devDependencies": {
     "typescript": "^5.6.0",
-    "@playwright/test": "1.51.1"
+    "@playwright/test": "1.51.1",
+    "parse5": "7.3.0"
   },
   "name": "openaa-number",
   "private": true,
   "scripts": {
-    "build": "astro build && node scripts/alias-sitemap.mjs",
+    "build": "astro build && node scripts/alias-sitemap.mjs && node scripts/prepare-family.mjs dist https://number.openaa.com",
     "dev": "astro dev",
     "preview": "astro preview",
     "validate": "node scripts/validate.mjs",
