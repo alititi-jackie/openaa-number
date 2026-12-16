@@ -1,0 +1,10 @@
+/* Generic dialog (0.22.0, from Tools dialog.js behaviour).
+   Markup: <div class="oa-dialog-backdrop" id="x" aria-hidden="true">
+   <div class="oa-dialog" role="dialog" aria-modal="true" aria-label="...">
+   <button class="oa-close" data-dialog-close aria-label="关闭"></button>...
+   Open/close via OpenAAUI.openDialog(id)/closeDialog(). */
+.oa-dialog-backdrop{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(17,24,39,.45)}
+.oa-dialog-backdrop.open{display:flex}
+.oa-dialog{position:relative;box-sizing:border-box;width:100%;max-width:440px;max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:16px;padding:24px 20px;font-family:var(--oa-font);color:var(--oa-text,#111827);box-shadow:0 20px 50px rgba(17,24,39,.25)}
+.oa-dialog h2{margin:0 36px 12px 0;font-size:18px}
+.oa-dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}

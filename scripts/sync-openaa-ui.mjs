@@ -2,8 +2,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const revision = '14f5320922f48588a81abff6d54fa8e8412dd8de';
-const files = ["navigation.css","controls.css","content.css","themes/theme.css","themes/theme.js","themes/config.json","scripts/actions.js","feedback.css","toast.js","floating-navigation.css","floating-navigation.js","progress.css","progress.js","install.css","scripts/install.js","tokens.css","layout.css","header.css","footer.css","sites.json","icons/grid.svg","icons/share.svg","assets/brand/logo.png","assets/brand/logo.webp","assets/brand/favicon.ico","assets/brand/favicon/favicon-16x16.png","assets/brand/favicon/favicon-32x32.png","assets/brand/favicon/apple-touch-icon.png","assets/brand/favicon/android-chrome-192x192.png","assets/brand/favicon/android-chrome-512x512.png","assets/brand/favicon/favicon.ico"];
+const revision = '78ab4aec02c18c3bc46161b0d58d45519c1eaec2'; // openaa-ui 0.24.1
+const files = ["subnav.css","dialog.css","dialog.js","lightbox.css","lightbox.js","navigation.css","controls.css","content.css","themes/theme.css","themes/theme.js","themes/config.json","scripts/actions.js","feedback.css","toast.js","floating-navigation.css","floating-navigation.js","progress.css","progress.js","install.css","scripts/install.js","tokens.css","layout.css","header.css","footer.css","sites.json","icons/grid.svg","icons/share.svg","assets/brand/logo.png","assets/brand/logo.webp","assets/brand/favicon.ico","assets/brand/favicon/favicon-16x16.png","assets/brand/favicon/favicon-32x32.png","assets/brand/favicon/apple-touch-icon.png","assets/brand/favicon/android-chrome-192x192.png","assets/brand/favicon/android-chrome-512x512.png","assets/brand/favicon/favicon.ico"];
 for (const path of files) {
   const dest = path.startsWith('assets/brand/') ? 'public/'+path.slice('assets/brand/'.length) : 'public/openaa-ui/'+path;
   const response = await fetch('https://raw.githubusercontent.com/alititi-jackie/openaa-ui/'+revision+'/'+path);
@@ -22,5 +22,12 @@ for (const path of files) {
     await mkdir(dirname(config),{recursive:true});
     await writeFile(config,bytes);
   }
+}
+for (const path of ['shell.mjs','sites.json','templates/header.html','templates/footer.html','templates/404.html','icons/grid.svg','icons/share.svg','themes/config.json']) {
+  const response = await fetch('https://raw.githubusercontent.com/alititi-jackie/openaa-ui/'+revision+'/'+path);
+  if (!response.ok) throw new Error('OpenAA UI sync failed: '+path+' '+response.status);
+  const target = resolve(root,'src/lib/openaa-ui/'+path);
+  await mkdir(dirname(target),{recursive:true});
+  await writeFile(target, Buffer.from(await response.arrayBuffer()));
 }
 console.log('OpenAA UI synced:',revision);

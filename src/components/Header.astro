@@ -1,63 +1,20 @@
 ---
 import { SITE } from '../config/site';
-import sites from '../config/openaa-sites.json';
+import { renderHeader, renderSitenav } from '../lib/openaa-ui/shell.mjs';
 interface Props { navCurrent?: string }
 const { navCurrent } = Astro.props;
+const header = renderHeader({siteId:'number', siteName:'Number手机靓号',
+  label:SITE.shortName, home:'/', uiBase:'/openaa-ui/', logo:'/logo.webp'})
+  .replace('id="share-page"', 'id="share-page" data-share');
+const sitenav = renderSitenav([
+  {label:'全部号码', href:'/#top', current:navCurrent === 'home'},
+  {label:'纽约三连号', href:'/#triple'},
+  {label:'四连号', href:'/#quad'},
+  {label:'精品好记号', href:'/#other'},
+  {label:'联系方式', href:'/#contact'},
+  {label:'购买须知', href:'/purchase-notice/', current:navCurrent === 'notice'},
+  {label:'选号指南', href:'/guides/', current:navCurrent === 'guides'},
+]);
 ---
-
-<header class="oa-header">
-  <div class="oa-header-inner">
-    <a class="oa-brand" href="/" aria-label={SITE.name}>
-      <img src="/logo.webp" alt="OpenAA" width="34" height="34" />
-      <span class="oa-brand-word">
-        <b><em>Open</em>AA</b>
-        <i class="oa-dot" aria-hidden="true"></i>
-        <small>{SITE.shortName}</small>
-      </span>
-    </a>
-    <div class="oa-actions" aria-label="页面操作">
-      <div class="oa-sites">
-        <button
-          class="oa-icon"
-          type="button"
-          data-sites-btn
-          aria-label="OpenAA 家族站点"
-          title="OpenAA 家族站点"
-          aria-expanded="false"
-          aria-controls="sitesMenu"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-        </svg>
-        </button>
-        <nav class="oa-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden>
-          {sites.map(site => <a href={site.url} aria-current={site.id === 'number' ? 'true' : undefined} target={site.id === 'number' ? undefined : '_blank'} rel={site.id === 'number' ? undefined : 'noopener noreferrer'}>{site.label}</a>)}
-        </nav>
-      </div>
-      <button class="oa-icon" type="button" data-share aria-label="分享当前页面" title="分享当前页面">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <path d="m8.7 10.7 6.6-4.4"></path>
-          <path d="m8.7 13.3 6.6 4.4"></path>
-        </svg>
-      </button>
-    </div>
-  </div>
-</header>
-<nav class="oa-sitenav" aria-label="号码导航">
-  <div class="oa-sitenav-in">
-    <a href="/#top" class={navCurrent === "home" ? "on" : undefined} aria-current={navCurrent === "home" ? "page" : undefined}>全部号码</a>
-    <a href="/#triple">纽约三连号</a>
-    <a href="/#quad">四连号</a>
-    <a href="/#other">精品好记号</a>
-    <a href="/#contact">联系方式</a>
-    <a href="/purchase-notice/" class={navCurrent === "notice" ? "on" : undefined} aria-current={navCurrent === "notice" ? "page" : undefined}>购买须知</a>
-    <a href="/guides/" class={navCurrent === "guides" ? "on" : undefined} aria-current={navCurrent === "guides" ? "page" : undefined}>选号指南</a>
-  </div>
-</nav>
-
+<Fragment set:html={header} />
+<Fragment set:html={sitenav} />

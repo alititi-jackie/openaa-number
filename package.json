@@ -11,7 +11,7 @@
   "name": "openaa-number",
   "private": true,
   "scripts": {
-    "build": "astro build && node scripts/alias-sitemap.mjs && node scripts/prepare-family.mjs dist https://number.openaa.com",
+    "build": "OA_UI_ROOT=src/lib/openaa-ui astro build && node scripts/alias-sitemap.mjs && node scripts/prepare-family.mjs dist https://number.openaa.com",
     "dev": "astro dev",
     "preview": "astro preview",
     "validate": "node scripts/validate.mjs",
