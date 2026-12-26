@@ -1,0 +1,24 @@
+{
+  "zh": {
+    "heading": "关于 OpenAA",
+    "tagline": "OpenAA · 让美国华人的生活更简单。",
+    "mainLabel": "OpenAA（openaa.com）",
+    "intro": "是一个面向美国华人的综合生活服务平台，集生活信息、招聘求职、房屋租售、二手交易、本地服务、生活指南、英语学习、驾照题库、综合导航及实用工具于一体。",
+    "paragraphs": [
+      "OpenAA 以纽约及周边地区为重点，逐步拓展全美，为在美国生活、工作、学习的华人提供简单、实用、便捷的中文生活服务。",
+      "OpenAA 系列网站各有专长、相互连接，帮助用户更方便地获取生活信息、学习知识及解决日常生活中的实际问题。"
+    ],
+    "sitesHeading": "OpenAA 系列网站"
+  },
+  "en": {
+    "heading": "About OpenAA",
+    "tagline": "OpenAA · Making life in the United States easier for Chinese-speaking communities.",
+    "mainLabel": "OpenAA (openaa.com)",
+    "intro": "is a comprehensive platform for Chinese-speaking communities in the United States, bringing together local information, jobs, housing, secondhand listings, services, life guides, English learning, driving test practice, directories and useful tools.",
+    "paragraphs": [
+      "OpenAA focuses on New York and surrounding areas and aims to expand across the United States, providing practical and accessible Chinese-language resources for people living, working and studying here.",
+      "Each OpenAA website has its own specialty. Together, they help users find information, learn and solve everyday problems."
+    ],
+    "sitesHeading": "OpenAA websites"
+  }
+}
