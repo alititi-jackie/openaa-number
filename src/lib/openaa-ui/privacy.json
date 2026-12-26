@@ -1,0 +1,317 @@
+{
+  "zh": {
+    "title": "隐私政策",
+    "updatedLabel": "更新日期",
+    "updated": "2026-12-26",
+    "feedbackLabel": "联系与反馈",
+    "mainLabel": "OpenAA 主站隐私政策",
+    "blocks": {
+      "logs": {
+        "heading": "网站访问与安全",
+        "paragraphs": [
+          "网站托管、网络服务及必要的安全机制可能处理 IP 地址、访问时间、浏览器和设备信息、请求页面等数据，用于提供页面、防止滥用及维护服务安全。"
+        ]
+      },
+      "analytics": {
+        "heading": "网站访问统计",
+        "paragraphs": [
+          "本站使用 OpenAA 访问统计，记录访问页面及标题、来源网站、设备和浏览器信息、大致地区、访问时间，以及浏览器随机生成的访客和事件标识；统计数据汇总至 OpenAA 主站，用于了解使用情况和改进服务。统计不以收集工具输入、学习记录或搜索词为目的。清除本站浏览器数据可重置本地访客标识，但不会自动删除已经发送的记录。"
+        ]
+      },
+      "localChoice": {
+        "heading": "本地数据与管理",
+        "paragraphs": [
+          "你可以通过浏览器设置清除本站数据。清除后，本地保存的记录、设置和离线缓存可能无法恢复；这些操作不影响已经提交给网站或第三方的数据。"
+        ]
+      },
+      "third": {
+        "heading": "第三方服务与外部链接",
+        "paragraphs": [
+          "本站可能提供外部网站、应用、地图、官方办事入口或第三方服务。访问这些资源或主动使用相应功能时，有关服务方可能根据自身隐私政策处理信息。请在提交个人资料或付款前确认服务方及其规则。"
+        ]
+      },
+      "feedback": {
+        "heading": "联系与反馈",
+        "paragraphs": [
+          "通过统一联系与反馈页面发送邮件时，你主动提供的邮箱、反馈内容、相关站点或页面信息等可能用于处理问题和回复。邮件服务方也可能处理发送和接收邮件所需的信息。请勿提交密码、证件或其他不必要的敏感资料。"
+        ]
+      },
+      "rights": {
+        "heading": "信息保护与个人选择",
+        "paragraphs": [
+          "OpenAA 不出售个人信息。为提供服务、处理反馈、维护安全或遵守适用要求，必要信息可能由相关服务方处理。你可以通过联系与反馈提出查询、更正或删除请求；我们将视具体情况核实并处理。必要的安全、备份、纠纷处理或依法保留的信息可能无法立即删除。"
+        ]
+      },
+      "updates": {
+        "heading": "政策更新",
+        "paragraphs": [
+          "本政策会随本站功能和数据处理方式的变化更新，并在本页公布更新日期。"
+        ]
+      },
+      "mainAccount": {
+        "heading": "账号与服务数据",
+        "paragraphs": [
+          "浏览公开内容通常无需登录。注册、登录、发布、收藏、联系、反馈及使用账号版学习或记账功能时，我们可能处理你提供的邮箱、用户名、头像、联系方式、发布内容、收藏、学习或账本记录、登录状态及必要安全记录。使用第三方登录时，相应身份验证服务会处理登录所需信息。",
+          "这些信息用于提供账号和相关服务、同步用户主动保存的数据、处理反馈、展示内容及维护安全。账号会话等必要信息可能通过 Cookie 或浏览器存储保存。"
+        ]
+      },
+      "mainPublic": {
+        "heading": "公开发布的信息",
+        "paragraphs": [
+          "招聘、房屋、二手买卖及本地服务等公开内容中的文字、图片、联系方式、地区和你选择展示的资料可能被其他用户查看或复制。请勿公开身份证件、银行卡、完整住址及其他不希望被公开的资料。"
+        ]
+      },
+      "mainAnalytics": {
+        "heading": "主站统计与账号",
+        "paragraphs": [
+          "主站及 Go、DMV、Tools 使用 OpenAA 访问统计。用户在主站登录时，主站访问记录可能与账号标识关联；因此不应将全部访问统计理解为完全匿名。"
+        ]
+      },
+      "mainProviders": {
+        "heading": "服务提供方与反馈",
+        "paragraphs": [
+          "网站托管、数据库、身份认证等服务提供方可能为提供相应服务处理必要数据。通过主站反馈功能提交的内容及联系方式可能保存在平台，用于处理反馈、安全和必要管理。"
+        ]
+      },
+      "goLocal": {
+        "heading": "浏览器本地数据",
+        "paragraphs": [
+          "搜索引擎选择、显示偏好等设置可能保存在当前浏览器中；添加到桌面或离线访问也可能使用浏览器缓存。"
+        ]
+      },
+      "goSearch": {
+        "heading": "搜索与外部跳转",
+        "paragraphs": [
+          "当你使用外部搜索引擎搜索时，关键词会发送给所选搜索服务处理。本站提供的导航、生活指南和链接也可能跳转至其他网站。"
+        ]
+      },
+      "enLocal": {
+        "heading": "学习记录与语音",
+        "paragraphs": [
+          "收藏、最近学习记录、语速等设置保存在当前浏览器中，不会自动同步到其他设备。使用朗读时，文本可能由浏览器或设备提供的语音合成服务处理；朗读功能无需录制你的声音。"
+        ]
+      },
+      "dmvLocal": {
+        "heading": "学习记录与离线使用",
+        "paragraphs": [
+          "练习进度、错题、语言选择等学习记录按州保存在当前浏览器中，不上传至本站账号系统，也不会自动跨设备同步。离线练习会使用浏览器缓存。",
+          "OpenAA 主站提供的账号版 DMV 属于独立服务，其账号及云端数据处理方式见主站隐私政策。"
+        ]
+      },
+      "navLocal": {
+        "heading": "导航与本地设置",
+        "paragraphs": [
+          "站点偏好和离线资源可能保存在浏览器中。使用外部搜索、地图导航、复制地址或跳转应用商店等功能时，相关服务方可能处理你主动提供的信息。"
+        ]
+      },
+      "navLocation": {
+        "heading": "地区与定位",
+        "paragraphs": [
+          "本站目前不主动读取设备位置。"
+        ]
+      },
+      "navLocationEnabled": {
+        "heading": "地区与定位",
+        "paragraphs": [
+          "使用定位功能时，浏览器可能请求设备位置权限；你可以拒绝或在浏览器设置中撤销权限。"
+        ]
+      },
+      "toolsLocal": {
+        "heading": "工具输入与本地记录",
+        "paragraphs": [
+          "记账、汇率等工具的本地记录保存在当前浏览器中，不会自动跨设备或跨域名同步。迁移前请先导出备份；主动下载或分享时，文件或内容可能交给设备的相应功能处理。"
+        ]
+      },
+      "toolsNetwork": {
+        "heading": "联网查询",
+        "paragraphs": [
+          "邮编、电话区号等联网查询需要将相应查询内容发送给第三方查询服务。外部地图、官方资料等入口也可能跳转到其他网站。请勿在查询框填写不必要的个人敏感信息。"
+        ]
+      },
+      "boxLocal": {
+        "heading": "工具输入及文件处理",
+        "paragraphs": [
+          "多数工具在浏览器中进行计算或文件处理，但不同工具的实现方式不同，不能保证所有功能完全离线。PDF 编辑器集成 SimplePDF；部分功能可能加载第三方资源或访问用户提供的网址。使用前请确认相应服务的数据处理方式，避免提交敏感文件。",
+          "语言、主题、收藏及分类偏好保存在当前浏览器中。"
+        ]
+      },
+      "numberContact": {
+        "heading": "号码咨询与办理",
+        "paragraphs": [
+          "网站无需注册，也不在线收款。通过电话或微信咨询时，你提供的联系方式、意向号码及办理所需信息可能用于回复咨询和办理业务。本站网页不要求填写银行卡等付款信息；请在办理环节核实服务方及支付方式。"
+        ]
+      }
+    },
+    "sites": {
+      "main": {
+        "intro": "本政策适用于 OpenAA 主站（openaa.com），说明本站提供服务时如何处理信息。",
+        "sections": [
+          "mainAccount",
+          "mainPublic",
+          "logs",
+          "analytics",
+          "mainAnalytics",
+          "mainProviders",
+          "third",
+          "rights",
+          "updates"
+        ]
+      },
+      "go": {
+        "intro": "本政策适用于 OpenAA Go 搜索（go.openaa.com）。本站无需注册即可使用搜索和指南。",
+        "sections": [
+          "goLocal",
+          "goSearch",
+          "analytics",
+          "localChoice",
+          "logs",
+          "third",
+          "rights",
+          "feedback",
+          "updates"
+        ]
+      },
+      "en": {
+        "intro": "本政策适用于 OpenAA 英语学习（en.openaa.com）。本站无需注册即可学习。",
+        "sections": [
+          "enLocal",
+          "localChoice",
+          "logs",
+          "third",
+          "rights",
+          "feedback",
+          "updates"
+        ]
+      },
+      "nav": {
+        "intro": "本政策适用于 OpenAA 综合导航（nav.openaa.com）。本站无需注册即可查找网站、应用和地点。",
+        "sections": [
+          "navLocal",
+          "navLocation",
+          "localChoice",
+          "logs",
+          "third",
+          "rights",
+          "feedback",
+          "updates"
+        ]
+      },
+      "dmv": {
+        "intro": "本政策适用于 OpenAA DMV 中文题库（dmv.openaa.com）。本站无需注册即可练习。",
+        "sections": [
+          "dmvLocal",
+          "analytics",
+          "localChoice",
+          "logs",
+          "third",
+          "rights",
+          "feedback",
+          "updates"
+        ]
+      },
+      "tools": {
+        "intro": "本政策适用于 OpenAA Tools 工具库（tools.openaa.com）。本站提供无需注册的在线工具。",
+        "sections": [
+          "toolsLocal",
+          "toolsNetwork",
+          "analytics",
+          "localChoice",
+          "logs",
+          "third",
+          "rights",
+          "feedback",
+          "updates"
+        ]
+      },
+      "box": {
+        "intro": "本政策适用于 OpenAA Box 百宝箱（box.openaa.com）。本站提供无需注册的通用在线工具。",
+        "sections": [
+          "boxLocal",
+          "localChoice",
+          "logs",
+          "third",
+          "rights",
+          "feedback",
+          "updates"
+        ]
+      },
+      "number": {
+        "intro": "本政策适用于 OpenAA Number 手机靓号（number.openaa.com），说明号码展示、咨询及办理过程中涉及的信息。",
+        "sections": [
+          "numberContact",
+          "logs",
+          "third",
+          "rights",
+          "feedback",
+          "updates"
+        ]
+      }
+    }
+  },
+  "en": {
+    "title": "Privacy policy",
+    "updatedLabel": "Last updated",
+    "updated": "2026-12-26",
+    "feedbackLabel": "Contact and feedback",
+    "mainLabel": "OpenAA main site privacy policy",
+    "blocks": {
+      "boxLocal": {
+        "heading": "Tool inputs and file processing",
+        "paragraphs": [
+          "Many tools perform calculations or process files in your browser, but implementations differ and not every feature is guaranteed to work entirely offline. The PDF editor integrates SimplePDF. Some features may load third-party resources or access URLs you provide. Check how the relevant service handles data before using it and avoid submitting sensitive files.",
+          "Language, theme, bookmarks and category preferences are stored in your current browser."
+        ]
+      },
+      "localChoice": {
+        "heading": "Local data and your choices",
+        "paragraphs": [
+          "You can clear site data in your browser settings. Locally saved records, preferences and offline caches may not be recoverable afterward. This does not remove data already submitted to a website or third party."
+        ]
+      },
+      "logs": {
+        "heading": "Website access and security",
+        "paragraphs": [
+          "Hosting, network services and necessary security mechanisms may process IP addresses, access times, browser and device details, and requested pages to deliver the website, prevent abuse and maintain service security."
+        ]
+      },
+      "third": {
+        "heading": "Third-party services and external links",
+        "paragraphs": [
+          "The site may provide links to external websites, apps, maps, official resources or third-party services. When you access those resources or use their features, their providers may process information under their own privacy policies. Verify the provider and its terms before submitting personal information or making payments."
+        ]
+      },
+      "rights": {
+        "heading": "Information protection and your choices",
+        "paragraphs": [
+          "OpenAA does not sell personal information. Relevant service providers may process necessary information to deliver services, respond to feedback, maintain security or comply with applicable requirements. You may contact us to request access, correction or deletion. We will verify and handle requests as appropriate; information needed for security, backups, disputes or legally required retention may not be deleted immediately."
+        ]
+      },
+      "feedback": {
+        "heading": "Contact and feedback",
+        "paragraphs": [
+          "When you send email through the shared feedback page, information you choose to provide, such as your email address, message and relevant site or page details, may be used to resolve issues and reply. Email providers may also process information necessary to send and receive messages. Do not include passwords, identity documents or unnecessary sensitive information."
+        ]
+      },
+      "updates": {
+        "heading": "Policy updates",
+        "paragraphs": [
+          "We update this policy as site features and data handling change and publish the updated date on this page."
+        ]
+      }
+    },
+    "sites": {
+      "box": {
+        "intro": "This notice applies to OpenAA Box (box.openaa.com), a general-purpose online toolbox that does not require registration.",
+        "sections": [
+          "boxLocal",
+          "localChoice",
+          "logs",
+          "third",
+          "rights",
+          "feedback",
+          "updates"
+        ]
+      }
+    }
+  }
+}

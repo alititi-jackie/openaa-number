@@ -225,3 +225,31 @@ export function renderSeoHead(site, opts = {}) {
       JSON.stringify(opts.jsonLd).replace(/</g, '\\u003c') + '</script>');
   return out.join('');
 }
+
+/** Shared privacy copy; selects only the blocks relevant to the named site. */
+export function getPrivacyContent(siteId, locale = 'zh', options = {}) {
+  const data = JSON.parse(read('privacy.json'));
+  const lang = String(locale).toLowerCase().startsWith('en') ? 'en' : 'zh';
+  const copy = data[lang].sites[siteId] ? data[lang] : data.zh;
+  const site = Object.hasOwn(copy.sites, siteId) && copy.sites[siteId];
+  if (!site) throw Error('Unknown privacy site: ' + siteId);
+  return { title: copy.title, updatedLabel: copy.updatedLabel, updated: copy.updated,
+    intro: site.intro, sections: site.sections.map(id => {
+      const key = id === 'navLocation' && options.navLocationEnabled ? 'navLocationEnabled' : id;
+      if (!Object.hasOwn(copy.blocks, key)) throw Error('Unknown privacy block: ' + key);
+      return copy.blocks[key];
+    }), feedbackLabel: copy.feedbackLabel,
+    feedbackUrl: 'https://go.openaa.com/feedback/?site=' + encodeURIComponent(siteId),
+    mainLabel: copy.mainLabel, mainUrl: siteId === 'main' ? null : 'https://openaa.com/privacy' };
+}
+
+// The page owns its h1 and surrounding layout, as with other shared content.
+export function renderPrivacyContent(siteId, locale = 'zh', options = {}) {
+  const p = getPrivacyContent(siteId, locale, options);
+  return '<section class="oa-privacy"><p class="oa-article-meta">' + esc(p.updatedLabel) +
+    '：<time datetime="' + esc(p.updated) + '">' + esc(p.updated) + '</time></p><p>' + esc(p.intro) + '</p>' +
+    p.sections.map(s => '<h2>' + esc(s.heading) + '</h2>' +
+      s.paragraphs.map(t => '<p>' + esc(t) + '</p>').join('')).join('') +
+    '<p><a href="' + url(p.feedbackUrl) + '">' + esc(p.feedbackLabel) + '</a>' +
+    (p.mainUrl ? ' · <a href="' + url(p.mainUrl) + '">' + esc(p.mainLabel) + '</a>' : '') + '</p></section>';
+}
