@@ -36,8 +36,58 @@ fs.mkdirSync('screens', { recursive: true });
 const failures = [];
 const servers = [before, after].map((dir, i) => spawn('python3', ['-m', 'http.server', String(8120 + i), '--bind', '127.0.0.1', '--directory', dir], { stdio: 'ignore' }));
 const browser = await chromium.launch();
+async function verifyContact(width) {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1, serviceWorkers: 'block' });
+  const origin = 'http://127.0.0.1:8121';
+  await page.route('**/*', r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: async text => { window.__nmClipboard = text; }
+    }});
+  });
+  try {
+    await page.goto(origin + '/');
+    const contact = page.locator('#contact');
+    const details = contact.locator('#nmContactDetails');
+    const summary = details.locator('summary');
+    const copy = details.locator('.nm-fixed-contact button');
+    const phone = details.locator('a[href^="tel:"]');
+    const open = () => details.evaluate(el => el.open);
+    assert.equal(await open(), false, 'initially collapsed');
+    assert.equal(await copy.isVisible(), false, 'WeChat hidden');
+    assert.equal(await phone.isVisible(), false, 'phone hidden');
+    await summary.click();
+    assert.equal(await open(), true, 'manual opening');
+    assert(await copy.isVisible() && await phone.isVisible(), 'contact buttons visible');
+    assert.equal(await phone.getAttribute('href'), 'tel:+15709877777', 'original dial link');
+    await copy.click();
+    await page.waitForFunction(() => window.__nmClipboard === 'hola24');
+    assert.equal(await open(), true, 'copy does not collapse');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no layout overflow');
+    await contact.screenshot({ path: 'screens/contact-expanded-' + width + '.png', animations: 'disabled' });
+    await summary.click();
+    assert.equal(await open(), false, 'manual closing');
+    await page.locator('.nm-hero-contact-cta').click();
+    assert.equal(await open(), true, 'hero contact link opens');
+    await summary.click();
+    await page.locator('.oa-sitenav a[href="/#contact"]').click();
+    assert.equal(await open(), true, 'same hash navigation reopens');
+    await page.goto(origin + '/purchase-guide/');
+    await page.locator('a.btn[href="/#contact"]').first().click();
+    await page.waitForURL('**/#contact');
+    await page.waitForFunction(() => document.getElementById('nmContactDetails')?.open);
+    assert.equal(await open(), true, 'cross-page anchor opens');
+    await page.goto(origin + '/');
+    await page.locator('.nm-number-card[data-sold=""]:visible').first().click();
+    assert(await page.locator('.nm-contact-overlay').isVisible(), 'existing number consultation opens');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.nm-contact-overlay').isVisible(), false, 'existing consultation closes');
+    console.log('Contact interactions passed at ' + width + 'px');
+  } finally { await page.close(); }
+}
 try {
   for (const width of widths) {
+    await verifyContact(width);
     for (const route of routes) {
       const captures = [];
       for (const port of [8120, 8121]) {
