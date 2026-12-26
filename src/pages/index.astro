@@ -162,11 +162,17 @@ const description =
 
         <article class="template-card" id="contact">
           <h2>联系方式</h2>
-          <p>看中号码后，可以直接电话、或微信联系确认。(添加微信时请注明“靓号咨询”)</p>
-          <div class="nm-fixed-contact">
-            <button type="button" onclick="copyNmWechat(this)">💬 复制微信：hola24</button>
-            <a href="tel:+15709877777">📞 电话：+1 (570) 987-7777</a>
-          </div>
+          <p>看中号码后，可通过电话或微信联系我们。添加微信时请注明“靓号咨询”。</p>
+          <details class="nm-contact-details" id="nmContactDetails">
+            <summary class="nm-contact-summary">
+              <span class="nm-contact-show">查看联系方式</span>
+              <span class="nm-contact-hide">收起联系方式</span>
+            </summary>
+            <div class="nm-fixed-contact">
+              <button type="button" onclick="copyNmWechat(this)">💬 复制微信：hola24</button>
+              <a href="tel:+15709877777">📞 电话：+1 (570) 987-7777</a>
+            </div>
+          </details>
         </article>
 
         <article class="template-card nm-guide-home" id="guides">

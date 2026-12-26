@@ -285,6 +285,15 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-loading { padding:18px 8px; color:#64748b; text-align:center; font-size:14px; grid-column:1 / -1; }
 
+          .nm-contact-details { margin-top:10px; }
+          .nm-contact-summary { display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 12px; border:1px solid var(--oa-border,#dbeafe); border-radius:14px; background:#eff6ff; color:var(--oa-brand,#1a73e8); font-size:14px; font-weight:800; cursor:pointer; list-style:none; text-align:center; }
+          .nm-contact-summary::-webkit-details-marker { display:none; }
+          .nm-contact-summary:focus-visible { outline:2px solid var(--oa-brand,#1a73e8); outline-offset:2px; }
+          .nm-contact-summary::after { content:''; width:8px; height:8px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); margin-top:-3px; }
+          .nm-contact-details[open] > .nm-contact-summary::after { transform:rotate(225deg); margin-top:3px; }
+          .nm-contact-hide, .nm-contact-details[open] > .nm-contact-summary .nm-contact-show { display:none; }
+          .nm-contact-details[open] > .nm-contact-summary .nm-contact-hide { display:inline; }
+          .nm-contact-details:not([open]) > .nm-fixed-contact { display:none; }
           .nm-fixed-contact { display:grid; gap:8px; margin-top:10px; }
 
           .nm-fixed-contact a, .nm-fixed-contact button { width:100%; border:1px solid #dbeafe; border-radius:14px; background:#eff6ff; color:#1a73e8; padding:11px 12px; font-size:14px; font-weight:900; text-align:center; cursor:pointer; }

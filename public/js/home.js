@@ -104,6 +104,27 @@
     });
   }
 
+  /* ---------- 联系方式：默认折叠；显式联系入口打开 ---------- */
+  var nmContactDetails = document.getElementById('nmContactDetails');
+  function revealNmContact() {
+    if (nmContactDetails) nmContactDetails.open = true;
+  }
+  if (nmContactDetails) {
+    // The article retains #contact, including existing links from guide pages.
+    if (location.hash === '#contact') revealNmContact();
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#contact') revealNmContact();
+    });
+    // Clicking the same hash again must reopen a manually collapsed panel.
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var link = event.target.closest('a[href]');
+      if (!link) return;
+      var href = link.getAttribute('href');
+      if (href === '#contact' || href === '/#contact') revealNmContact();
+    });
+  }
+
   /* ---------- 咨询弹窗 ---------- */
   var nmContactModal = null;
   var nmContactNumber = '';

@@ -2,7 +2,7 @@
   "pages": {
     "index.html": {
       "widths": "all",
-      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）"
+      "reason": "号码分类导航改一级导航 .oa-sitenav 放页首下（全站），首页搜索框取消吸顶（Feng 2026-12-09）；2026-12-26 站长批准：联系方式默认折叠，显式联系入口展开，保留原咨询功能。"
     },
     "guides/index.html": {
       "widths": "all",
