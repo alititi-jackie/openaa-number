@@ -54,6 +54,33 @@ export function familyLinks(site) {
     esc(x.label) + '</a>').join('');
 }
 
+// Shared About content (0.25.0). Build-time only; React/Astro can use
+// getAboutContent to render native elements without importing CSS or HTML.
+export function getAboutContent(locale = 'zh') {
+  const lang = String(locale).toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  const roster = JSON.parse(read('sites.json'));
+  const copy = JSON.parse(read('about.json'))[lang];
+  return {...copy, mainUrl: roster.find(x => x.id === 'main').url,
+    sites: roster.map(x => ({
+      id: x.id, url: x.url,
+      label: lang === 'zh' ? x.label : x.labelEn,
+      description: lang === 'zh' ? x.description : x.descriptionEn
+    }))};
+}
+
+// Render only the two shared sections; site-specific content and contact
+// details stay in the site's own article. Reuses oa-content typography.
+export function renderAboutOpenAA(locale = 'zh') {
+  const a = getAboutContent(locale);
+  return '<section class="oa-about-openaa"><h2>' + esc(a.heading) + '</h2>' +
+    '<p><strong>' + esc(a.tagline) + '</strong></p>' +
+    '<p><a href="' + url(a.mainUrl) + '">' + esc(a.mainLabel) + '</a> ' +
+    esc(a.intro) + '</p>' + a.paragraphs.map(p => '<p>' + esc(p) + '</p>').join('') +
+    '<h2>' + esc(a.sitesHeading) + '</h2><ul>' +
+    a.sites.map(x => '<li><a href="' + url(x.url) + '">' + esc(x.label) +
+      '</a> — ' + esc(x.description) + '</li>').join('') + '</ul></section>';
+}
+
 export function renderHeader(site) {
   const c = config(site);
   return read('templates/header.html')
@@ -135,6 +162,11 @@ export function renderShell(html, site) {
   for (const [k, v] of Object.entries(markers)) {
     if (html.split(k).length !== 2) throw Error('Exactly one ' + k + ' required');
     html = html.replace(k, () => v);
+  }
+  const aboutMarker = '<!-- OA:ABOUT -->';
+  if (html.includes(aboutMarker)) {
+    if (html.split(aboutMarker).length !== 2) throw Error('At most one ' + aboutMarker + ' allowed');
+    html = html.replace(aboutMarker, () => renderAboutOpenAA(site.locale || 'zh'));
   }
   return html;
 }

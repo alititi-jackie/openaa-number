@@ -2,41 +2,65 @@
   {
     "id": "main",
     "label": "OpenAA",
-    "url": "https://openaa.com/"
+    "url": "https://openaa.com/",
+    "labelEn": "OpenAA",
+    "description": "美国华人生活信息、招聘求职、房屋租售、二手交易及本地服务。",
+    "descriptionEn": "Chinese-language community information, jobs, housing, secondhand listings and local services in the United States."
   },
   {
     "id": "go",
     "label": "Go搜索",
-    "url": "https://go.openaa.com/"
+    "url": "https://go.openaa.com/",
+    "labelEn": "Go Search",
+    "description": "快速搜索、美国生活指南、中文地名、旅游攻略及购物经验。",
+    "descriptionEn": "Quick web search, U.S. life guides, Chinese place names, travel guides and shopping tips."
   },
   {
     "id": "en",
     "label": "EN英语",
-    "url": "https://en.openaa.com/"
+    "url": "https://en.openaa.com/",
+    "labelEn": "EN English",
+    "description": "美国生活英语、工作英语、常用口语、情景对话及发音练习。",
+    "descriptionEn": "Everyday and workplace English, useful phrases, dialogues and pronunciation practice."
   },
   {
     "id": "nav",
     "label": "Nav导航",
-    "url": "https://nav.openaa.com/"
+    "url": "https://nav.openaa.com/",
+    "labelEn": "Nav Directory",
+    "description": "美国常用网站、APP、商家、景点、机构及地址导航。",
+    "descriptionEn": "A directory of useful U.S. websites, apps, businesses, attractions, organizations and addresses."
   },
   {
     "id": "dmv",
     "label": "DMV题库",
-    "url": "https://dmv.openaa.com/"
+    "url": "https://dmv.openaa.com/",
+    "labelEn": "DMV Practice",
+    "description": "美国各州驾照笔试题库、模拟考试及道路交通知识学习。",
+    "descriptionEn": "State driving knowledge practice questions, mock tests and road safety learning."
   },
   {
     "id": "tools",
     "label": "Tools工具",
-    "url": "https://tools.openaa.com/"
+    "url": "https://tools.openaa.com/",
+    "labelEn": "Tools",
+    "description": "美国生活、工作、办事、日常计算及实用工具。",
+    "descriptionEn": "Practical utilities and calculators for everyday life, work and errands in the United States."
   },
   {
     "id": "box",
     "label": "Box百宝箱",
-    "url": "https://box.openaa.com/"
+    "url": "https://box.openaa.com/",
+    "labelEn": "Box Toolbox",
+    "description": "图片、文件、PDF、音视频、文本、数据及格式转换等通用工具。",
+    "descriptionEn": "General-purpose tools for images, files, PDFs, media, text, data and conversions."
   },
   {
     "id": "number",
     "label": "Number手机靓号",
-    "url": "https://number.openaa.com/"
+    "url": "https://number.openaa.com/",
+    "labelEn": "Number",
+    "description": "美国手机靓号查询、选号咨询及购买转网指南。",
+    "descriptionEn": "U.S. memorable phone numbers, selection inquiries and purchasing and porting guides."
   }
 ]
