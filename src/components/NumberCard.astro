@@ -55,7 +55,7 @@ const priceText = item.sold
       <span class="nm-badge">热卖</span>
     ) : null
   }
-  <span class="nm-number">{formatted}</span>
+  <span class="nm-number"><span class="nm-number-text">{formatted}</span></span>
   <span class="nm-price-row">
     {drop && <span class="nm-was" aria-label={`原价 ${item.was}`}>${item.was}</span>}
     <span class="nm-price">{priceText}</span>

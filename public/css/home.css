@@ -256,11 +256,13 @@ body.nm-contact-open .toast{z-index:10001}
 
           .nm-number-card:hover { box-shadow:0 6px 18px rgba(26,115,232,.10); }
 
-          .nm-number-card:not(.nm-nav-card) { container-type:inline-size; display:grid; grid-template-rows:16px 39px 29px; align-content:start; justify-items:center; row-gap:0; font-family:inherit;  background:linear-gradient(180deg,#fff 0%,#f1f5f9 100%); border-color:#d5dde7; box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(51,65,85,.12),0 1px 1px rgba(51,65,85,.08); }
+          .nm-number-card:not(.nm-nav-card) { container-type:inline-size; display:grid; grid-template-columns:minmax(0, 1fr); grid-template-rows:16px 39px 29px; align-content:start; justify-items:center; row-gap:0; font-family:inherit;  background:linear-gradient(180deg,#fff 0%,#f1f5f9 100%); border-color:#d5dde7; box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(51,65,85,.12),0 1px 1px rgba(51,65,85,.08); }
           @media (hover:hover) and (pointer:fine){ .nm-number-card:not(.nm-nav-card):hover { transform:translateY(-1px); box-shadow:inset 0 1px 0 #fff,0 4px 8px rgba(51,65,85,.16); } }
           .nm-number-card:not(.nm-nav-card):active { transform:translateY(1px); background:linear-gradient(180deg,#f1f5f9,#eaf0f7); box-shadow:inset 0 1px 3px rgba(51,65,85,.12); }
           @media (prefers-reduced-motion:reduce){ .nm-number-card:not(.nm-nav-card) { transition:none; } .nm-number-card:not(.nm-nav-card):hover,.nm-number-card:not(.nm-nav-card):active { transform:none; } }
-          .nm-number { grid-row:2; display:block; width:100%; min-width:0; white-space:nowrap; font-size:clamp(10px, 9.6cqi, 17px); line-height:39px; font-weight:900; color:#1a73e8; letter-spacing:-.35px; font-variant-numeric:tabular-nums; }
+          .nm-number { grid-row:2; display:flex; align-items:center; justify-content:center; width:100%; min-width:0; white-space:nowrap; font-size:clamp(10px, 3.5vw, 17px); font-size:clamp(8px, 8.5cqi, 19px); -webkit-text-size-adjust:none; text-size-adjust:none; line-height:39px; font-weight:900; color:#1a73e8; letter-spacing:-.35px; font-variant-numeric:tabular-nums; }
+
+          .nm-number-text { display:block; flex:none; }
 
           .nm-price-row { grid-row:3; display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; min-width:0; line-height:29px; }
           .nm-price { display:block; margin:0; font-size:15px; font-weight:800; color:#0f766e; }
@@ -299,6 +301,8 @@ body.nm-contact-open .toast{z-index:10001}
           .nm-fixed-contact a, .nm-fixed-contact button { width:100%; border:1px solid #dbeafe; border-radius:14px; background:#eff6ff; color:#1a73e8; padding:11px 12px; font-size:14px; font-weight:900; text-align:center; cursor:pointer; }
 @media (max-width: 380px){
             .nm-hero h1 { font-size:22px; }}
+@media (max-width: 300px){
+            .nm-number-grid { grid-template-columns:minmax(0, 1fr); }}
 @media (min-width: 560px){
             .nm-number-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }}
 

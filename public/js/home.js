@@ -30,40 +30,53 @@
   }
   window.addEventListener('resize', nmMeasureSticky, { passive: true });
 
-  /* Fit the complete phone number to its actual available width. */
+  /* Fit against the actual rendered text and card width, including WebView
+     text magnification. CSS supplies a conservative no-JS fallback. */
   var nmFitFrame = 0;
-  var nmFitCanvas = document.createElement('canvas');
-  var nmFitContext = nmFitCanvas.getContext('2d');
+  var nmFitMax = 19;
+  var nmFitObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(nmScheduleFit) : null;
   function nmFitNumbers() {
     nmFitFrame = 0;
-    if (!nmFitContext) return;
-    document.querySelectorAll('.nm-number').forEach(function (el) {
-      var width = el.clientWidth;
-      if (!width) return;
-      var style = getComputedStyle(el);
-      var size = 19;
-      nmFitContext.font = style.fontWeight + ' ' + size + 'px ' + style.fontFamily;
-      var measured = nmFitContext.measureText(el.textContent).width;
-      size = Math.min(19, Math.floor(19 * (width - 2) / Math.max(1, measured) * 10) / 10);
-      el.style.fontSize = Math.max(8, size) + 'px';
-      while (el.scrollWidth > width && size > 8) {
-        size -= 0.25;
-        el.style.fontSize = size + 'px';
-      }
-    });
+    var numbers = Array.prototype.map.call(document.querySelectorAll('.nm-number'), function (el) {
+      var text = el.querySelector('.nm-number-text');
+      var width = el.clientWidth - 6; // 3px breathing room on each side
+      return text && width > 0 ? { el: el, text: text, width: width, size: nmFitMax } : null;
+    }).filter(Boolean);
+    // Batch each read/write phase to avoid one forced layout per card.
+    numbers.forEach(function (n) { n.el.style.fontSize = nmFitMax + 'px'; });
+    for (var pass = 0; pass < 4; pass++) {
+      var changes = numbers.filter(function (n) {
+        var actual = n.text.getBoundingClientRect().width;
+        if (actual <= n.width) return false;
+        n.size = Math.max(1, Math.min(n.size - 0.1, Math.floor(n.size * n.width / actual * 10) / 10));
+        return true;
+      });
+      if (!changes.length) break;
+      changes.forEach(function (n) { n.el.style.fontSize = n.size + 'px'; });
+    }
   }
   function nmScheduleFit() {
     if (!nmFitFrame) nmFitFrame = requestAnimationFrame(nmFitNumbers);
   }
+  function nmObserveNumbers() {
+    if (nmFitObserver) {
+      nmFitObserver.disconnect();
+      document.querySelectorAll('.nm-number-grid, .nm-number-text').forEach(function (el) {
+        nmFitObserver.observe(el);
+      });
+    }
+    nmScheduleFit();
+  }
   window.addEventListener('resize', nmScheduleFit, { passive: true });
+  window.addEventListener('pageshow', nmScheduleFit);
   if (typeof MutationObserver !== 'undefined') {
-    var nmFitObserver = new MutationObserver(nmScheduleFit);
+    var nmGridObserver = new MutationObserver(nmObserveNumbers);
     document.querySelectorAll('.nm-number-grid').forEach(function (grid) {
-      nmFitObserver.observe(grid, { childList: true });
+      nmGridObserver.observe(grid, { childList: true });
     });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(nmScheduleFit);
-  nmScheduleFit();
+  nmObserveNumbers();
 
   /* ---------- Toast ---------- */
   function showToast(text) {
@@ -443,6 +456,7 @@
     });
     if (page.hasPrev) grid.insertBefore(nmNavButton(key, -1, '上一页', current - 1, pages), cards[page.start]);
     if (page.hasNext) grid.appendChild(nmNavButton(key, 1, '下一页', current + 1, pages));
+    nmScheduleFit();
   }
 
   /* ---------- 搜索（数据源 = 页面上全部静态卡片） ---------- */
@@ -499,6 +513,7 @@
       if (nmSearchBar) nmSearchBar.classList.remove('nm-searching');
       sections.forEach(function (key) { var el = document.getElementById(key); if (el) el.hidden = false; });
       if (freshSection) freshSection.hidden = !hasFresh;
+      nmScheduleFit();
       return;
     }
     sections.forEach(function (key) { var el = document.getElementById(key); if (el) el.hidden = true; });
@@ -516,6 +531,7 @@
       });
       if (!matched.length) grid.innerHTML = '<div class="nm-loading">试试输入区号（如 917）、尾号（如 8888）或更短的数字</div>';
     }
+    nmScheduleFit();
   }
 
   var nmSearchForm = document.getElementById('nmSearchForm');
