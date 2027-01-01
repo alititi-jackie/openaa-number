@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert';
 import { spawn } from 'node:child_process';
-import { chromium } from '@playwright/test';
+import { chromium, webkit } from '@playwright/test';
 
 const before = process.argv[2];
 const after = process.argv[3] || 'dist';
@@ -85,7 +85,63 @@ async function verifyContact(width) {
     console.log('Contact interactions passed at ' + width + 'px');
   } finally { await page.close(); }
 }
+// Check the rendered glyph bounds, not just the page's scrollWidth: one
+// card can overlap its neighbour without increasing the document width.
+async function verifyNumberCards(engine, engineName, width) {
+  const mobile = width < 768;
+  const page = await engine.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: mobile ? 3 : 1, isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block' });
+  const origin = 'http://127.0.0.1:8121';
+  await page.route('**/*', r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
+  const check = async (stage) => {
+    await page.waitForFunction(() => {
+      const cards = [...document.querySelectorAll('.nm-number-card:not(.nm-nav-card)')].filter(card => card.getClientRects().length);
+      return cards.length > 0 && cards.every(card => {
+        const number = card.querySelector('.nm-number');
+        const text = number?.querySelector('.nm-number-text');
+        if (!text || text.textContent !== card.dataset.formatted) return false;
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const glyph = range.getBoundingClientRect();
+        const bounds = card.getBoundingClientRect();
+        const slot = number.getBoundingClientRect();
+        return glyph.width > 0 && glyph.left >= slot.left + 1 && glyph.right <= slot.right - 1 &&
+          glyph.left >= bounds.left + 1 && glyph.right <= bounds.right - 1 && glyph.top >= bounds.top && glyph.bottom <= bounds.bottom;
+      });
+    }, null, { timeout: 5000 });
+    console.log('Number bounds passed:', engineName, width, stage);
+  };
+  try {
+    await page.goto(origin + '/');
+    await check('initial');
+    // Model an enlarged font inside the card, even when browser text
+    // autosizing itself is unavailable in the desktop test environment.
+    const zoom = await page.addStyleTag({ content: '.nm-number-text { font-size: 150%; }' });
+    await check('enlarged text');
+    const nav = page.locator('.nm-number-card.nm-nav-card:visible').first();
+    if (await nav.count()) {
+      await nav.click();
+      await check('pagination');
+    }
+    const search = page.locator('#nmSearchInput');
+    const number = await page.locator('.nm-number-card:not(.nm-nav-card):visible').first().getAttribute('data-number');
+    await search.fill(number);
+    await page.locator('#searchGrid .nm-number:visible').first().waitFor();
+    await check('search results');
+    await search.fill('');
+    await check('cleared search');
+    await zoom.evaluate(el => el.remove());
+    await page.setViewportSize({ width: mobile ? 402 : 760, height: 900 });
+    await check('resized viewport');
+  } finally { await page.close(); }
+}
 try {
+  const safari = await webkit.launch();
+  try {
+    for (const width of [280, 320, 390, 402, 560, 1280]) {
+      await verifyNumberCards(browser, 'Chromium', width);
+      await verifyNumberCards(safari, 'WebKit', width);
+    }
+  } finally { await safari.close(); }
   for (const width of widths) {
     await verifyContact(width);
     for (const route of routes) {
