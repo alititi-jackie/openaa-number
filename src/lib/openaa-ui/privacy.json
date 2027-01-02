@@ -2,7 +2,7 @@
   "zh": {
     "title": "隐私政策",
     "updatedLabel": "更新日期",
-    "updated": "2026-12-26",
+    "updated": "2027-01-01",
     "feedbackLabel": "联系与反馈",
     "mainLabel": "OpenAA 主站隐私政策",
     "blocks": {
@@ -64,7 +64,7 @@
       "mainAnalytics": {
         "heading": "主站统计与账号",
         "paragraphs": [
-          "主站及 Go、DMV、Tools 使用 OpenAA 访问统计。用户在主站登录时，主站访问记录可能与账号标识关联；因此不应将全部访问统计理解为完全匿名。"
+          "OpenAA 主站及家族七个子站（Go、EN、Nav、DMV、Tools、Box、Number）使用 OpenAA 访问统计。用户在主站登录时，主站访问记录可能与账号标识关联；子站统计不读取主站登录凭据，因此不应将主站全部访问统计理解为完全匿名。"
         ]
       },
       "mainProviders": {
@@ -176,6 +176,7 @@
         "sections": [
           "enLocal",
           "localChoice",
+          "analytics",
           "logs",
           "third",
           "rights",
@@ -189,6 +190,7 @@
           "navLocal",
           "navLocation",
           "localChoice",
+          "analytics",
           "logs",
           "third",
           "rights",
@@ -228,6 +230,7 @@
         "sections": [
           "boxLocal",
           "localChoice",
+          "analytics",
           "logs",
           "third",
           "rights",
@@ -239,6 +242,7 @@
         "intro": "本政策适用于 OpenAA Number 手机靓号（number.openaa.com），说明号码展示、咨询及办理过程中涉及的信息。",
         "sections": [
           "numberContact",
+          "analytics",
           "logs",
           "third",
           "rights",
@@ -251,7 +255,7 @@
   "en": {
     "title": "Privacy policy",
     "updatedLabel": "Last updated",
-    "updated": "2026-12-26",
+    "updated": "2027-01-01",
     "feedbackLabel": "Contact and feedback",
     "mainLabel": "OpenAA main site privacy policy",
     "blocks": {
@@ -297,6 +301,12 @@
         "paragraphs": [
           "We update this policy as site features and data handling change and publish the updated date on this page."
         ]
+      },
+      "analytics": {
+        "heading": "Website usage statistics",
+        "paragraphs": [
+          "This site uses OpenAA usage statistics. Page paths and titles, referring websites, device and browser information, approximate region, visit time, and randomly generated browser visitor and event identifiers are collected and sent to the OpenAA main site to understand usage and improve services. Tool inputs, file contents, learning records and search terms are not collected for analytics. Clearing browser site data resets the local visitor identifier but does not automatically delete previously sent records."
+        ]
       }
     },
     "sites": {
@@ -305,6 +315,7 @@
         "sections": [
           "boxLocal",
           "localChoice",
+          "analytics",
           "logs",
           "third",
           "rights",
