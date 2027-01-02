@@ -68,6 +68,7 @@ const canonical = SITE.domain + path;
     <script is:inline defer src="/openaa-ui/toast.js"></script>
     <script is:inline defer src="/openaa-ui/dialog.js"></script>
     <script is:inline defer src="/openaa-ui/lightbox.js"></script>
+      <script is:inline defer src="https://openaa.com/analytics/tracker.js"></script>
   </head>
   <body>
     <Header navCurrent={path === "/" ? "home" : path.startsWith("/guides") ? "guides" : path === "/purchase-notice/" ? "notice" : undefined} />

@@ -56,6 +56,7 @@ let checkedLinks = 0;
 for (const p of pages) {
   const html = readFileSync(p, 'utf8');
   const rel = p.slice(dist.length);
+  if (html.split('src="https://openaa.com/analytics/tracker.js"').length - 1 !== 1) errors.push(`${rel}: 页面统计脚本缺失或重复`);
   const url = rel.endsWith('/index.html') ? rel.slice(0, -10) || '/' : rel;
   if (!/<title>[^<]{6,}<\/title>/.test(html)) errors.push(`${rel}: 缺 title`);
   if (!/<meta name="description" content="[^"]{20,}"/.test(html))
@@ -82,6 +83,12 @@ for (const p of pages) {
   }
 }
 console.log(`checked internal links: ${checkedLinks}`);
+
+for (const route of ['index.html', 'privacy/index.html']) {
+  const html = readFileSync(join(dist, route), 'utf8');
+  if (html.split('src="https://openaa.com/analytics/tracker.js"').length - 1 !== 1) errors.push(`${route}: 页面统计脚本缺失或重复`);
+  if (route.includes('privacy') && !html.includes('网站访问统计')) errors.push('隐私统计声明缺失');
+}
 
 // 首页号码渲染计数（与 src/data/numbers.json 对照）
 const numbers = JSON.parse(readFileSync(join(root, 'src/data/numbers.json'), 'utf8'));
